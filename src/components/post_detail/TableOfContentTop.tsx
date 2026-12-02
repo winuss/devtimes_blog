@@ -12,8 +12,8 @@ const TableOfContentTop = ({ toc }: Props) => {
   if (toc.length === 0) return null;
 
   return (
-    <details className='not-prose group mt-8 rounded-xl border border-border/70 bg-muted/30 xl:hidden'>
-      <summary className='flex cursor-pointer list-none items-center justify-between px-4 py-3 text-sm font-semibold text-foreground [&::-webkit-details-marker]:hidden'>
+    <details className='not-prose group mt-8 border-y border-border/70 xl:hidden'>
+      <summary className='flex cursor-pointer list-none items-center justify-between py-3 text-sm font-semibold text-foreground [&::-webkit-details-marker]:hidden'>
         <span id='table-of-contents-top'>
           목차 <span className='ml-1 font-normal text-muted-foreground'>{toc.length}</span>
         </span>
@@ -22,12 +22,12 @@ const TableOfContentTop = ({ toc }: Props) => {
           aria-hidden
         />
       </summary>
-      <ul className='border-t border-border/60 px-4 py-3 text-sm'>
+      <ul className='border-t border-border/70 py-3 text-[15px]'>
         {toc.map((item) => (
           <li key={item.link} className={cn(item.indent === 1 && 'pl-4', 'py-1')}>
             <Link
               href={item.link}
-              className='text-muted-foreground transition-colors hover:text-pink-600'
+              className='text-muted-foreground transition-colors hover:text-foreground'
             >
               {item.text}
             </Link>

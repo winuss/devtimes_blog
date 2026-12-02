@@ -25,6 +25,13 @@ alwaysApply: false
 - `series`를 쓰면 `seriesOrder`(유한 숫자)를 같이 쓴다.
 - `draft: true`이면 검증 스크립트에서 필수 필드 검사를 건너뛴다 (미완성 초안용).
 
+## 카드뉴스 (선택)
+
+- frontmatter에 `cards` 배열을 넣으면 목록 피드와 상세 페이지 상단에 4:5 카드 캐러셀로 보인다. 본문 MDX는 카드 아래에 그대로 나온다.
+- 카드 필드: `type`(`cover` | `text`, 기본 text), `label`, `title`, `stat`, `body`, `items`(문자열 배열), `chips`(문자열 배열). 줄바꿈은 `\n`, 포인트 색 강조는 `**강조**`.
+- 첫 장은 `type: cover`로 하고, 출처는 `cardSource`에 적으면 표지 하단에 나온다.
+- 카드 한 장의 글자는 짧게 쓴다. 넘치면 잘린다. 예시는 `src/posts/ai/news/ai-slop-code-patterns`.
+
 ## 피드백 루프 (도구)
 
 - 저장 후 로컬에서 `npm run validate-posts`로 통과 여부를 확인한다.

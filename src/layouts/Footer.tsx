@@ -1,31 +1,36 @@
 import Link from 'next/link';
 
-import IconGithub from '@/components/icon/Github';
-import IconLinkedin from '@/components/icon/LinkedIn';
+import { CONTENT_WIDTH_CLASS } from '@/config/const';
+
+const links = [
+  { name: 'About', href: '/about' },
+  { name: 'RSS', href: '/rss.xml' },
+  { name: 'GitHub', href: 'https://github.com/winuss', external: true },
+];
 
 export const Footer = () => {
   return (
-    <footer className='mt-auto flex flex-col items-center justify-center gap-6 border-t border-border/80 bg-muted/30 py-14 text-center print:hidden dark:bg-muted/10'>
-      <div className='flex justify-center gap-5'>
-        <Link
-          href='https://github.com/winuss'
-          target='_blank'
-          className='rounded-full p-2 text-foreground ring-1 ring-border/60 transition hover:bg-background hover:text-pink-600 hover:ring-pink-500/30'
-        >
-          <IconGithub className='fill-current transition' height={26} width={26} />
-        </Link>
-        <Link
-          href='https://www.linkedin.com/in/'
-          target='_blank'
-          className='rounded-full p-2 text-foreground ring-1 ring-border/60 transition hover:bg-background hover:text-pink-600 hover:ring-pink-500/30'
-        >
-          <IconLinkedin className='fill-current transition' height={26} width={26} />
-        </Link>
+    <footer className='mt-auto border-t border-border/70 print:hidden'>
+      <div
+        className={`${CONTENT_WIDTH_CLASS} flex flex-col gap-3 py-8 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between`}
+      >
+        <p>
+          <span className='font-semibold text-foreground'>devtimes</span> 개발 블로그 © {new Date().getFullYear()}
+        </p>
+        <ul className='flex gap-5'>
+          {links.map((l) => (
+            <li key={l.name}>
+              <Link
+                href={l.href}
+                {...(l.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                className='rounded-sm transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring'
+              >
+                {l.name}
+              </Link>
+            </li>
+          ))}
+        </ul>
       </div>
-      <p className='text-sm text-muted-foreground'>
-        © {new Date().getFullYear()}{' '}
-        <span className='font-semibold text-foreground'>Devtimes Blog</span> · All rights reserved.
-      </p>
     </footer>
   );
 };

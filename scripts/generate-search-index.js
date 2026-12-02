@@ -25,6 +25,15 @@ function cleanMarkdown(raw) {
   );
 }
 
+// 카드 글자도 검색되게 한다
+function cardsToText(cards) {
+  if (!Array.isArray(cards)) return '';
+  return cards
+    .flatMap((c) => [c.label, c.title, c.stat, c.body, ...(c.items || []), ...(c.chips || [])])
+    .filter((v) => typeof v === 'string')
+    .join('\n');
+}
+
 async function generate() {
   const publicDir = path.join(process.cwd(), 'public');
   const outPath = path.join(publicDir, 'search-index.json');
@@ -48,10 +57,15 @@ async function generate() {
       tags: Array.isArray(data.tags) ? data.tags : [],
       date: data.date || '',
       thumbnail: data.thumbnail || '',
+      ...(Array.isArray(data.cards) && data.cards.length
+        ? { cards: data.cards, cardSource: data.cardSource || '' }
+        : {}),
       // 검색 정확도를 위해 원문을 포함하되, 클라이언트에서 필요시 축약 사용
       content,
       // 가벼운 검색 텍스트도 제공
-      searchText: cleanMarkdown(`${data.title || ''}\n${data.desc || ''}\n${content || ''}`),
+      searchText: cleanMarkdown(
+        `${data.title || ''}\n${data.desc || ''}\n${cardsToText(data.cards)}\n${content || ''}`,
+      ),
     });
   }
 
@@ -59,7 +73,7 @@ async function generate() {
   const crypto = require('crypto');
   const contentHash = crypto
     .createHash('md5')
-    .update(JSON.stringify(posts.map(p => ({ title: p.title, date: p.date, content: p.content }))))
+    .update(JSON.stringify(posts.map((p) => ({ title: p.title, date: p.date, content: p.content, cards: p.cards }))))
     .digest('hex')
     .substring(0, 8);
 

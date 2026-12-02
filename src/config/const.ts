@@ -26,3 +26,7 @@ export const CATEGORY_DISPLAY_NAMES: Record<string, string> = {
   ai: 'AI',
   javascript: 'JavaScript',
 };
+
+// 목록과 상세 페이지가 같은 본문 너비를 쓰도록 한 곳에서 관리한다.
+// lg 너비를 더 키우면 1280px 화면에서 상세 페이지 오른쪽 목차가 잘린다.
+export const CONTENT_WIDTH_CLASS = 'mx-auto w-full max-w-[42rem] px-4 sm:max-w-[46rem] sm:px-6 lg:max-w-[50rem]';

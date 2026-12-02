@@ -17,9 +17,9 @@ const TableOfContent = ({ toc }: Props) => {
 
   return (
     <aside className='not-prose absolute -top-[200px] left-full -mb-[100px] hidden h-[calc(100%+150px)] xl:block '>
-      <div className='sticky bottom-0  top-[200px] z-10 ml-[5rem] mt-[200px] w-[200px]'>
+      <div className='sticky bottom-0  top-[200px] z-10 ml-10 mt-[200px] w-[180px]'>
         <div className='mb-4 py-2'>
-          <div className='mb-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground'>
+          <div className='mb-3 text-[13px] font-semibold text-foreground'>
             목차
           </div>
           <ul className='border-l border-border text-[13px] leading-snug'>
@@ -33,7 +33,7 @@ const TableOfContent = ({ toc }: Props) => {
                     '-ml-px border-l py-1 pl-3 transition-colors',
                     isH3 && 'pl-6',
                     isIntersecting
-                      ? 'border-pink-500 font-medium text-pink-600'
+                      ? 'border-signal font-medium text-foreground'
                       : 'border-transparent text-muted-foreground hover:text-foreground'
                   )}
                 >

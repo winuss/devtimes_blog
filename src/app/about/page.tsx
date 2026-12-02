@@ -2,15 +2,11 @@ import { Metadata } from 'next';
 
 import ProjectList from '@/components/about/project-list';
 import CopyLinkButton from '@/components/common/CopyLinkButton';
-import { ProjectBody } from '@/components/project-detail/project-body';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardDescription, CardHeader } from '@/components/ui/card';
 import * as D from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
-import { Section } from '@/components/ui/section';
-import { blogLocale, blogName, blogThumbnailURL, rssAlternateTypes } from '@/config/const';
+import { blogLocale, blogName, blogThumbnailURL, CONTENT_WIDTH_CLASS, rssAlternateTypes } from '@/config/const';
 import { DATAS } from '@/config/types';
 import { getSortedProjectList } from '@/lib/project';
 import { cn } from '@/lib/utils';
@@ -41,189 +37,152 @@ export function generateMetadata(): Metadata {
   };
 }
 
+// 소개 페이지 한 줄: 왼쪽 라벨, 오른쪽 내용. 모바일에서는 위아래로 쌓인다.
+const Row = ({ label, children, className }: { label: string; children: React.ReactNode; className?: string }) => (
+  <section
+    className={cn(
+      'grid grid-cols-1 gap-3 border-t border-border/70 py-8 sm:grid-cols-[8rem_1fr] sm:gap-8 print:py-4',
+      className
+    )}
+  >
+    <h2 className='text-[15px] font-semibold text-foreground'>{label}</h2>
+    <div className='min-w-0'>{children}</div>
+  </section>
+);
+
+const Chip = ({ children }: { children: React.ReactNode }) => (
+  <li className='rounded-full border border-border/80 px-3 py-1 text-[13px] text-foreground/85'>{children}</li>
+);
+
 export default async function AboutPage() {
   const RESUME_DATA = DATAS.data;
   const projectList = await getSortedProjectList();
   return (
-    <main className='container relative mx-auto mt-[-60px] scroll-my-12 overflow-auto p-0 sm:p-0 md:p-0 print:p-12  print:pt-0'>
-      {/* Hero */}
-      <section className='relative overflow-hidden border-b bg-gradient-to-b from-white to-gray-50 px-6 py-12 dark:from-slate-950 dark:to-slate-900 sm:px-9 md:px-16'>
-        <div className='mx-auto flex w-full max-w-4xl flex-col items-center justify-between gap-8 sm:flex-row'>
-          <div className='flex-1 space-y-3 text-center sm:text-left'>
-            <span className='inline-block rounded-full border px-3 py-1 text-xs text-gray-600 dark:text-gray-300'>
-              About
-            </span>
-            <h1 className='text-3xl font-bold tracking-tight sm:text-4xl md:text-5xl'>
-              {RESUME_DATA.name}
-            </h1>
-
-            <div className='flex flex-wrap items-center justify-center gap-2 sm:justify-start'>
-              {RESUME_DATA.skills.slice(0, 6).map((s) => (
-                <Badge key={s} variant='secondary' className='rounded-full'>
-                  {s}
-                </Badge>
-              ))}
-            </div>
-            <div className='flex justify-center gap-x-2 pt-1 sm:justify-start print:hidden'>
-              {RESUME_DATA.contact.social.map((social) => (
-                <Button key={social.name} className='size-8' variant='outline' size='icon' asChild>
-                  <a href={social.url} target='_blank'>
-                    <social.icon className='size-4' />
-                  </a>
-                </Button>
-              ))}
-              {RESUME_DATA.contact.email && (
-                <D.Dialog>
-                  <D.DialogTrigger>
-                    <Button className='size-8' variant='outline' size='icon' asChild>
-                      <MailIcon className='size-4' />
-                    </Button>
-                  </D.DialogTrigger>
-                  <D.DialogContent className='max-w-[300px]'>
-                    <D.DialogHeader>
-                      <D.DialogTitle className='p-0'>Email Address</D.DialogTitle>
-                      <D.DialogDescription></D.DialogDescription>
-                    </D.DialogHeader>
-                    <div className='flex items-center space-x-2'>
-                      <div className='grid flex-1 gap-2'>
-                        <label htmlFor='link' className='sr-only'>
-                          Link
-                        </label>
-                        <Input id='link' defaultValue={RESUME_DATA.contact.email} readOnly />
-                      </div>
-                      <CopyLinkButton
-                        variant='default'
-                        url={RESUME_DATA.contact.email}
-                        className='p-3'
-                      />
-                    </div>
-                  </D.DialogContent>
-                </D.Dialog>
-              )}
-            </div>
-          </div>
-          <Avatar className='size-28 sm:size-32 md:size-40'>
-            <AvatarImage alt={RESUME_DATA.name} src={RESUME_DATA.avatarUrl} />
-            <AvatarFallback>{RESUME_DATA.initials}</AvatarFallback>
-          </Avatar>
-        </div>
-      </section>
-
-      <Section className='mx-auto w-full max-w-4xl space-y-8 p-6 sm:p-9 md:p-16 print:space-y-4'>
-        <Section>
-          <h2 className='text-2xl font-bold'>About</h2>
-          <p
-            className={cn(
-              'text-pretty leading-8 text-muted-foreground print:text-[12px]',
-              DATAS.aboutClassName
-            )}
-          >
-            {RESUME_DATA.summary}
+    <div className={cn(CONTENT_WIDTH_CLASS, 'pb-20 pt-8 sm:pt-12 print:p-12 print:pt-0')}>
+      {/* 목록 첫 화면의 프로필과 같은 모양 */}
+      <header className='flex items-start justify-between gap-6 pb-8'>
+        <div className='min-w-0'>
+          <h1 className='text-[28px] font-bold leading-tight tracking-tight text-foreground sm:text-[32px]'>
+            {RESUME_DATA.name}
+          </h1>
+          <p className='mt-0.5 text-[15px] text-muted-foreground'>{RESUME_DATA.about}</p>
+          <p className='mt-4 text-[15px] text-foreground/85'>
+            <a
+              className='inline-flex items-center gap-x-1.5 hover:underline'
+              href={RESUME_DATA.locationLink}
+              target='_blank'
+              rel='noopener noreferrer'
+            >
+              <GlobeIcon className='size-3.5 text-muted-foreground' aria-hidden /> {RESUME_DATA.location}
+            </a>
           </p>
-        </Section>
-        <Section>
-          <h2 className='text-2xl font-bold'>Profile</h2>
-          <div className='grid grid-cols-1 gap-4 sm:grid-cols-2'>
-            <Card>
-              <CardHeader className='pb-2'>
-                <h3 className='text-lg font-semibold'>Intro</h3>
-                <CardDescription>
-                  <span className='block'>
-                    Hi, I&apos;m <b>Yoo, Seongsu</b>
-                  </span>
-                  <span className='block'>FE Developer 🚀 from Korea</span>
-                </CardDescription>
-              </CardHeader>
-              <CardContent className='space-y-2 text-sm text-muted-foreground'>
-                {/* <p>🏙️ 서울에서 근무중</p> */}
-                <p>
-                  <a
-                    className='inline-flex items-center gap-x-1.5 align-baseline leading-none hover:underline'
-                    href={RESUME_DATA.locationLink}
-                    target='_blank'
-                  >
-                    <GlobeIcon className='size-3' /> {RESUME_DATA.location}
-                  </a>
-                </p>
-              </CardContent>
-            </Card>
-
-            <Card>
-              <CardHeader className='pb-2'>
-                <h3 className='text-lg font-semibold'>Interests</h3>
-              </CardHeader>
-              <CardContent className='flex flex-wrap gap-2'>
-                {['ML', 'DL', 'PWA', 'WebAssembly', 'Socket.io', 'Flutter'].map((t) => (
-                  <Badge key={t} variant='secondary' className='rounded-full'>
-                    {t}
-                  </Badge>
-                ))}
-              </CardContent>
-            </Card>
-
-            <Card className='sm:col-span-2'>
-              <CardHeader className='pb-2'>
-                <h3 className='text-lg font-semibold'>Experienced</h3>
-              </CardHeader>
-              <CardContent>
-                <div className='grid grid-cols-1 gap-6 sm:grid-cols-3'>
-                  <div>
-                    <h4 className='mb-2 text-sm font-medium text-foreground'>
-                      Framework &amp; Library
-                    </h4>
-                    <ul className='list-disc pl-5 text-sm text-muted-foreground'>
-                      <li>React, Next.js, Redux, TanStack Query</li>
-                      <li>Node.js, Express, NestJS</li>
-                      <li>Tailwind CSS, Shadcn UI</li>
-                    </ul>
-                  </div>
-                  <div>
-                    <h4 className='mb-2 text-sm font-medium text-foreground'>Language</h4>
-                    <ul className='list-disc pl-5 text-sm text-muted-foreground'>
-                      <li>TypeScript, JavaScript</li>
-                      <li>Python (Data / Scripting)</li>
-                    </ul>
-                  </div>
-                  <div>
-                    <h4 className='mb-2 text-sm font-medium text-foreground'>Tool</h4>
-                    <ul className='list-disc pl-5 text-sm text-muted-foreground'>
-                      <li>GitHub / Actions, Vercel</li>
-                      <li>Docker, PNPM, ESLint/Prettier</li>
-                    </ul>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-
-            <Card className='sm:col-span-2'>
-              <CardHeader className='pb-2'>
-                <h3 className='text-lg font-semibold'>Etc</h3>
-              </CardHeader>
-              <CardContent>
-                <ul className='list-disc pl-5 text-sm text-muted-foreground'>
-                  <li>블로그/문서화를 통한 지식 공유를 즐깁니다.</li>
-                  <li>사용자 경험과 성능을 함께 개선하는 것을 선호합니다.</li>
-                </ul>
-              </CardContent>
-            </Card>
-          </div>
-        </Section>
-        <Section>
-          <h2 className='text-2xl font-bold'>Skills</h2>
-          <div className='flex flex-wrap gap-1'>
-            {RESUME_DATA.skills.map((skill) => (
-              <Badge className='print:text-[10px]' key={skill}>
-                {skill}
-              </Badge>
+          <div className='mt-4 flex gap-2 print:hidden'>
+            {RESUME_DATA.contact.social.map((social) => (
+              <Button key={social.name} className='size-9 rounded-full' variant='outline' size='icon' asChild>
+                <a href={social.url} target='_blank' rel='noopener noreferrer' aria-label={social.name}>
+                  <social.icon className='size-4' />
+                </a>
+              </Button>
             ))}
+            {RESUME_DATA.contact.email && (
+              <D.Dialog>
+                <D.DialogTrigger asChild>
+                  <Button className='size-9 rounded-full' variant='outline' size='icon' aria-label='이메일 주소 보기'>
+                    <MailIcon className='size-4' />
+                  </Button>
+                </D.DialogTrigger>
+                <D.DialogContent className='max-w-[300px]'>
+                  <D.DialogHeader>
+                    <D.DialogTitle className='p-0'>이메일 주소</D.DialogTitle>
+                    <D.DialogDescription></D.DialogDescription>
+                  </D.DialogHeader>
+                  <div className='flex items-center space-x-2'>
+                    <div className='grid flex-1 gap-2'>
+                      <label htmlFor='link' className='sr-only'>
+                        이메일 주소
+                      </label>
+                      <Input id='link' defaultValue={RESUME_DATA.contact.email} readOnly />
+                    </div>
+                    <CopyLinkButton variant='default' url={RESUME_DATA.contact.email} className='p-3' />
+                  </div>
+                </D.DialogContent>
+              </D.Dialog>
+            )}
           </div>
-        </Section>
+        </div>
+        <Avatar className='size-16 shrink-0 border border-border/70 sm:size-[84px]'>
+          <AvatarImage alt={RESUME_DATA.name} src={RESUME_DATA.avatarUrl} />
+          <AvatarFallback>{RESUME_DATA.initials}</AvatarFallback>
+        </Avatar>
+      </header>
 
-        <Section className='print-force-new-page scroll-mb-16'>
-          <h2 className='text-2xl font-bold'>Projects</h2>
-          <ProjectList list={projectList} />
-        </Section>
-      </Section>
-    </main>
+      <Row label='About'>
+        <p
+          className={cn(
+            'text-pretty text-[16px] leading-[1.8] text-foreground/85 print:text-[12px]',
+            DATAS.aboutClassName
+          )}
+        >
+          {RESUME_DATA.summary}
+        </p>
+      </Row>
+
+      <Row label='Intro'>
+        <p className='text-[16px] leading-relaxed text-foreground/85'>
+          Hi, I&apos;m <b className='text-foreground'>Yoo, Seongsu</b>
+          <br />
+          FE Developer 🚀 from Korea
+        </p>
+      </Row>
+
+      <Row label='Interests'>
+        <ul className='flex flex-wrap gap-1.5'>
+          {['ML', 'DL', 'PWA', 'WebAssembly', 'Socket.io', 'Flutter'].map((t) => (
+            <Chip key={t}>{t}</Chip>
+          ))}
+        </ul>
+      </Row>
+
+      <Row label='Experienced'>
+        <div className='grid grid-cols-1 gap-5'>
+          {[
+            {
+              title: 'Framework & Library',
+              items: ['React, Next.js, Redux, TanStack Query', 'Node.js, Express, NestJS', 'Tailwind CSS, Shadcn UI'],
+            },
+            { title: 'Language', items: ['TypeScript, JavaScript', 'Python (Data / Scripting)'] },
+            { title: 'Tool', items: ['GitHub / Actions, Vercel', 'Docker, PNPM, ESLint/Prettier'] },
+          ].map((group) => (
+            <div key={group.title}>
+              <h3 className='text-sm font-medium text-foreground'>{group.title}</h3>
+              <ul className='mt-1.5 space-y-1 text-[15px] leading-snug text-muted-foreground'>
+                {group.items.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </Row>
+
+      <Row label='Etc'>
+        <ul className='list-disc space-y-1 pl-5 text-[16px] leading-relaxed text-foreground/85 marker:text-muted-foreground'>
+          <li>블로그/문서화를 통한 지식 공유를 즐깁니다.</li>
+          <li>사용자 경험과 성능을 함께 개선하는 것을 선호합니다.</li>
+        </ul>
+      </Row>
+
+      <Row label='Skills'>
+        <ul className='flex flex-wrap gap-1.5'>
+          {RESUME_DATA.skills.map((skill) => (
+            <Chip key={skill}>{skill}</Chip>
+          ))}
+        </ul>
+      </Row>
+
+      <Row label='Projects' className='print-force-new-page scroll-mb-16'>
+        <ProjectList list={projectList} />
+      </Row>
+    </div>
   );
 }

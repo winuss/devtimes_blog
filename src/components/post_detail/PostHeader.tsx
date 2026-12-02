@@ -1,36 +1,59 @@
 import Link from 'next/link';
 
 import { Post } from '@/config/types';
-import { CalendarDays, Clock3 } from 'lucide-react';
 
 interface Props {
   post: Post;
 }
 
+const toISO = (value?: Date | string) => (value ? new Date(value).toISOString() : undefined);
+
+/**
+ * 피드의 글 하나를 펼친 모양. 피드와 같은 작성자 줄(사진, 이름, 카테고리, 날짜)로 시작하고
+ * 제목과 요약은 왼쪽 정렬로 둔다.
+ */
 export const PostHeader = ({ post }: Props) => {
+  const hasCards = !!post.cards?.length;
+
   return (
-    <header className='mt-12 border-b border-border/70 pb-10 text-center sm:mt-16'>
-      <h1 className='mx-auto max-w-[42rem] text-balance break-keep text-3xl font-bold leading-tight tracking-tight text-foreground sm:text-4xl'>
+    <header className='not-prose pt-8 sm:pt-12'>
+      <div className='flex items-center gap-3'>
+        <img
+          src='/profile.png'
+          alt=''
+          width={40}
+          height={40}
+          className='size-10 shrink-0 rounded-full border border-border/70 object-cover'
+        />
+        <div className='min-w-0 text-sm leading-5'>
+          <Link href='/' className='font-semibold text-foreground hover:underline'>
+            devtimes
+          </Link>
+          <p className='flex flex-wrap items-center gap-x-1.5 text-muted-foreground'>
+            <Link
+              href={`/?category=${encodeURIComponent(post.categoryPath)}`}
+              className='hover:text-foreground'
+            >
+              {post.categoryPublicName}
+            </Link>
+            <span aria-hidden className='text-muted-foreground/60'>
+              ·
+            </span>
+            <time dateTime={toISO(post.date)}>{post.dateString}</time>
+            <span aria-hidden className='text-muted-foreground/60'>
+              ·
+            </span>
+            <span>{hasCards ? `카드 ${post.cards!.length}장` : `${post.readingMinutes}분 읽기`}</span>
+          </p>
+        </div>
+      </div>
+
+      <h1 className='mt-6 text-balance break-keep text-[28px] font-bold leading-[1.25] tracking-[-0.025em] text-foreground sm:text-[36px]'>
         {post.title}
       </h1>
-      <div className='mt-5'>
-        <Link
-          href={`/?category=${encodeURIComponent(post.categoryPath)}`}
-          className='inline-flex items-center rounded-full bg-muted/60 px-3 py-1 text-sm font-medium text-pink-600 no-underline transition hover:bg-pink-50'
-        >
-          {post.categoryPublicName}
-        </Link>
-      </div>
-      <div className='mt-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm text-muted-foreground'>
-        <div className='flex items-center gap-1.5'>
-          <CalendarDays className='size-4 shrink-0 opacity-70' aria-hidden />
-          <span>{post.dateString}</span>
-        </div>
-        <div className='flex items-center gap-1.5'>
-          <Clock3 className='size-4 shrink-0 opacity-70' aria-hidden />
-          <span>{post.readingMinutes}분 읽기</span>
-        </div>
-      </div>
+      {post.desc ? (
+        <p className='mt-4 break-keep text-[17px] leading-relaxed text-muted-foreground'>{post.desc}</p>
+      ) : null}
     </header>
   );
 };

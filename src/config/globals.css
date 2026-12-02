@@ -1,4 +1,5 @@
 @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css');
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -14,12 +15,10 @@
     text-rendering: optimizeLegibility;
   }
 
+  /* 카드뉴스의 라임을 사이트 전체에서는 '신호'로만 쓴다: 선택 영역, 링크 밑줄, 진행 막대, 현재 목차 */
   ::selection {
-    @apply bg-primary/15 text-foreground;
-  }
-
-  .dark ::selection {
-    @apply bg-primary/25 text-foreground;
+    background: var(--signal);
+    color: #121211;
   }
 }
 
@@ -62,6 +61,11 @@
   --ring: 222.2 84% 4.9%;
 
   --radius: 0.5rem;
+
+  /* 라임 신호색. 밝은 배경에선 글자색으로 쓰지 않고 밑줄·막대에만 쓴다 */
+  --signal: #c8f53c;
+  /* 흰 배경에서 글자로 쓸 때의 라임 계열 (대비 4.5:1 이상) */
+  --signal-ink: #4a6400;
 }
 
 .dark {
@@ -98,6 +102,8 @@
   --border: 217.2 32.6% 17.5%;
   --input: 217.2 32.6% 17.5%;
   --ring: 212.7 26.8% 83.9%;
+
+  --signal-ink: #c8f53c;
 }
 
 @layer utilities {

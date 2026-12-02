@@ -15,6 +15,7 @@ const config = {
     extend: {
       fontFamily: {
         pretendard: ['Pretendard'],
+        mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
       },
       colors: {
         border: 'hsl(var(--border))',
@@ -54,6 +55,10 @@ const config = {
           DEFAULT: 'hsl(var(--popover))',
           foreground: 'hsl(var(--popover-foreground))',
         },
+        signal: {
+          DEFAULT: 'var(--signal)',
+          ink: 'var(--signal-ink)',
+        },
         card: {
           DEFAULT: 'hsl(var(--card))',
           foreground: 'hsl(var(--card-foreground))',
@@ -64,6 +69,18 @@ const config = {
           css: {
             'h2, h3, h4': {
               scrollMarginTop: '5rem',
+            },
+            a: {
+              color: 'inherit',
+              fontWeight: '500',
+              textDecorationLine: 'underline',
+              textDecorationColor: 'var(--signal)',
+              textDecorationThickness: '2px',
+              textUnderlineOffset: '4px',
+              transition: 'text-decoration-color 150ms',
+            },
+            'a:hover': {
+              textDecorationColor: 'currentColor',
             },
             p: {
               marginTop: '1.1em',

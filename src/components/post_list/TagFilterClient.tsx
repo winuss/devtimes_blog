@@ -63,7 +63,7 @@ const TagFilterClient = ({ tags }: Props) => {
             variant='outline'
             size='sm'
             onClick={() => setIsDropdownOpen(!isDropdownOpen)}
-            className='border-border/80 text-xs shadow-sm'
+            className='h-8 rounded-full border-border/80 px-3 text-[13px] font-medium shadow-none'
             aria-expanded={isDropdownOpen}
             aria-haspopup='listbox'
           >

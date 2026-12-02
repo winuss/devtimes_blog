@@ -48,6 +48,45 @@ function validateSeries(data, fileLabel) {
   return errors;
 }
 
+const CARD_TYPES = ['cover', 'text'];
+const CARD_STRING_FIELDS = ['label', 'title', 'stat', 'body'];
+
+function validateCards(data, fileLabel) {
+  const errors = [];
+  if (data.cards == null) return errors;
+  if (!Array.isArray(data.cards) || data.cards.length === 0) {
+    errors.push(`${fileLabel}: cards는 비어 있지 않은 배열이어야 합니다.`);
+    return errors;
+  }
+  if (data.cardSource != null && !isNonEmptyString(data.cardSource)) {
+    errors.push(`${fileLabel}: cardSource가 있으면 비어 있지 않은 문자열이어야 합니다.`);
+  }
+  data.cards.forEach((card, i) => {
+    const at = `${fileLabel}: cards[${i}]`;
+    if (card == null || typeof card !== 'object' || Array.isArray(card)) {
+      errors.push(`${at}는 객체여야 합니다.`);
+      return;
+    }
+    if (card.type != null && !CARD_TYPES.includes(card.type)) {
+      errors.push(`${at}.type은 ${CARD_TYPES.join(' | ')} 중 하나여야 합니다.`);
+    }
+    for (const key of CARD_STRING_FIELDS) {
+      if (card[key] != null && typeof card[key] !== 'string') {
+        errors.push(`${at}.${key}는 문자열이어야 합니다. (숫자면 따옴표로 감싼다)`);
+      }
+    }
+    for (const key of ['items', 'chips']) {
+      if (card[key] != null && (!Array.isArray(card[key]) || card[key].some((v) => typeof v !== 'string'))) {
+        errors.push(`${at}.${key}는 문자열 배열이어야 합니다.`);
+      }
+    }
+    if (!card.title && !card.body && !card.stat && !card.items) {
+      errors.push(`${at}에 title, body, stat, items 중 하나는 있어야 합니다.`);
+    }
+  });
+  return errors;
+}
+
 async function main() {
   const mdxFiles = getPostMdxPaths();
   const errors = [];
@@ -116,6 +155,7 @@ async function main() {
 
     errors.push(...validateTags(data.tags, fileLabel));
     errors.push(...validateSeries(data, fileLabel));
+    errors.push(...validateCards(data, fileLabel));
   }
 
   if (errors.length) {

@@ -49,7 +49,7 @@ const Blog = async ({ searchParams }: Props) => {
   const q = params?.q;
   if (Number.isNaN(page) || page < 1) redirect('/');
   return (
-    <div className='min-h-[calc(100vh-4rem)] bg-gradient-to-b from-muted/25 via-background to-background dark:from-muted/10'>
+    <div className='min-h-[calc(100vh-4rem)]'>
       <script
         type='application/ld+json'
         dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}

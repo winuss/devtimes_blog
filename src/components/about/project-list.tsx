@@ -9,10 +9,10 @@ interface Props {
 
 export default function ProjectList({ list }: Props) {
   return (
-    <div className='grid grid-cols-1 gap-3 sm:grid-cols-2 print:grid-cols-3 print:gap-2'>
+    <div className='-mt-4 divide-y divide-border/70'>
       {list.map((project) => (
         <D.Dialog key={project.slug}>
-          <D.DialogTrigger>
+          <D.DialogTrigger className='block w-full rounded-md text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring'>
             <ProjectCard project={project} />
           </D.DialogTrigger>
           <D.DialogContent className='gap-0 px-0 pb-3'>

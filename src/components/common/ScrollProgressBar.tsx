@@ -30,8 +30,8 @@ const ScrollProgressBar = () => {
   if (!mounted) return null;
 
   return (
-    <div className='fixed top-0 z-20 h-1 w-full bg-background'>
-      <div className='h-1 bg-primary' style={{ width: `${scrollTop}%` }}></div>
+    <div className='pointer-events-none fixed top-0 z-50 h-[3px] w-full' aria-hidden>
+      <div className='h-full bg-signal' style={{ width: `${scrollTop}%` }} />
     </div>
   );
 };

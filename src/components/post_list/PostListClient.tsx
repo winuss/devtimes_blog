@@ -1,14 +1,15 @@
 'use client';
 
-import { Fragment, useEffect, useMemo, useState } from 'react';
+import { Fragment, ReactNode, useEffect, useMemo, useState } from 'react';
 import dayjs from 'dayjs';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
-import PostCard from './PostCard';
+import FeedItem, { FeedPost } from './FeedItem';
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import { SearchX, X } from 'lucide-react';
 
 import { CATEGORY_DISPLAY_NAMES } from '@/config/const';
+import { PostCardSlide } from '@/config/types';
 
 const AdInList = dynamic(() => import('@/components/ads/AdInList'), { ssr: false });
 import PostCardSkeleton from './PostCardSkeleton';
@@ -23,13 +24,15 @@ type SearchIndexPost = {
   tags?: string[];
   date?: string;
   thumbnail?: string;
+  cards?: PostCardSlide[];
+  cardSource?: string;
   content: string;
   searchText: string;
 };
 
 const PAGE_SIZE = 12;
 
-export default function PostListClient() {
+export default function PostListClient({ tagFilter }: { tagFilter?: ReactNode }) {
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
@@ -128,7 +131,6 @@ export default function PostListClient() {
 
   const activeFilters = [
     q && { key: 'q', label: `"${q}"` },
-    category && { key: 'category', label: getCategoryPublicName(category) },
     tag && { key: 'tag', label: `#${tag}` },
   ].filter(Boolean) as { key: string; label: string }[];
 
@@ -153,11 +155,46 @@ export default function PostListClient() {
     return text.replace(pattern, '');
   };
 
+  // 카테고리 탭: 글이 많은 순. 선택한 탭은 Threads 프로필 탭처럼 아래 굵은 선으로 표시한다
+  const categoryTabs = useMemo(() => {
+    const counts = new Map<string, number>();
+    allPosts.forEach((p) => counts.set(p.categoryPath, (counts.get(p.categoryPath) || 0) + 1));
+    return Array.from(counts.entries()).sort((a, b) => b[1] - a[1]).map(([dir]) => dir);
+  }, [allPosts]);
+
+  const tabs = (
+    <div className='mt-7 flex items-end gap-4 border-b border-border/70'>
+      <nav aria-label='카테고리' className='-mb-px flex min-w-0 flex-1 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden'>
+        {[{ dir: '', label: '전체' }, ...categoryTabs.map((dir) => ({ dir, label: getCategoryPublicName(dir) }))].map(
+          ({ dir, label }) => {
+            const active = category === dir;
+            return (
+              <Link
+                key={dir || 'all'}
+                href={dir ? `/?category=${encodeURIComponent(dir)}` : '/'}
+                aria-current={active ? 'page' : undefined}
+                className={
+                  active
+                    ? 'shrink-0 border-b-2 border-foreground px-3 pb-3 pt-1 text-[15px] font-semibold text-foreground first:pl-0'
+                    : 'shrink-0 border-b-2 border-transparent px-3 pb-3 pt-1 text-[15px] text-muted-foreground transition-colors first:pl-0 hover:text-foreground'
+                }
+              >
+                {label}
+              </Link>
+            );
+          },
+        )}
+      </nav>
+      {tagFilter ? <div className='shrink-0 pb-2'>{tagFilter}</div> : null}
+    </div>
+  );
+
   if (isLoading)
     return (
       <section aria-busy='true'>
-        <div className='mb-5 h-5 w-24 animate-pulse rounded-md bg-muted' />
-        <ul className='grid list-none grid-cols-1 gap-4 sm:gap-5'>
+        {tabs}
+        <div className='my-4 h-5 w-24 animate-pulse rounded-md bg-muted' />
+        <ul className='list-none divide-y divide-border/70'>
           {Array.from({ length: 6 }).map((_, idx) => (
             <li key={idx} className='min-w-0'>
               <PostCardSkeleton />
@@ -168,17 +205,18 @@ export default function PostListClient() {
     );
   if (error)
     return (
-      <div className='rounded-2xl border border-border/70 bg-card px-6 py-12 text-center text-sm text-muted-foreground'>
-        글 목록을 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.
+      <div className='mt-7 border-y border-border/70 px-2 py-12 text-center text-sm text-muted-foreground'>
+        글 목록을 불러오지 못했습니다. 새로고침해 주세요.
         <span className='mt-1 block text-xs opacity-70'>{error}</span>
       </div>
     );
 
   return (
     <section>
-      <div className='mb-5 flex flex-wrap items-center gap-2 text-sm text-muted-foreground'>
+      {tabs}
+      <div className='flex min-h-12 flex-wrap items-center gap-2 py-3 text-sm text-muted-foreground'>
         <span>
-          {activeFilters.length ? '검색 결과 ' : '전체 '}
+          {activeFilters.length ? '검색 결과 ' : '글 '}
           <strong className='font-semibold tabular-nums text-foreground'>{total}</strong>개
         </span>
         {activeFilters.map((f) => (
@@ -201,33 +239,41 @@ export default function PostListClient() {
       </div>
 
       {total === 0 ? (
-        <div className='flex flex-col items-center gap-3 rounded-2xl border border-dashed border-border px-6 py-16 text-center'>
-          <SearchX className='size-8 text-muted-foreground/70' aria-hidden />
-          <p className='text-base font-medium text-foreground'>조건에 맞는 글이 없습니다</p>
-          <p className='text-sm text-muted-foreground'>다른 검색어나 태그로 다시 찾아보세요.</p>
+        <div className='flex flex-col items-center gap-2 border-t border-border/70 px-6 py-16 text-center'>
+          <SearchX className='size-7 text-muted-foreground/70' aria-hidden />
+          <p className='mt-1 text-base font-medium text-foreground'>조건에 맞는 글이 없습니다</p>
+          <p className='text-sm text-muted-foreground'>다른 검색어나 태그로 찾아보세요.</p>
           <Link
             href='/'
-            className='mt-2 rounded-lg border border-border bg-background px-4 py-2 text-sm font-medium text-foreground shadow-sm transition hover:bg-muted'
+            className='mt-3 rounded-full bg-foreground px-4 py-2 text-sm font-medium text-background transition-opacity hover:opacity-85'
           >
             전체 글 보기
           </Link>
         </div>
       ) : null}
 
-      <ul className='grid list-none grid-cols-1 gap-4 sm:gap-5'>
+      <ul className='list-none divide-y divide-border/70 border-t border-border/70'>
         {items.map((p, idx) => {
           const baseForExcerpt = stripLeadingTitle(p.searchText || '', p.title || '');
-          const runtimePost: any = {
-            ...p,
+          const feedPost: FeedPost = {
+            url: p.url,
+            title: p.title,
+            categoryPath: p.categoryPath,
+            categoryPublicName: getCategoryPublicName(p.categoryPath),
+            date: p.date,
             dateString: p.date ? dayjs(p.date).format('YYYY.MM.DD') : '',
             readingMinutes: estimateReadingMinutes(p.content),
-            categoryPublicName: getCategoryPublicName(p.categoryPath),
-            excerpt: makeExcerpt(baseForExcerpt, 220),
+            // 카드 글은 카드가 본문 역할을 하니 desc만 짧게 보여준다
+            excerpt: p.cards?.length ? p.desc : makeExcerpt(baseForExcerpt, 220),
+            tags: p.tags,
+            thumbnail: p.thumbnail,
+            cards: p.cards,
+            cardSource: p.cardSource,
           };
           return (
             <Fragment key={`row-${p.url}-${p.date || ''}`}>
               <li className='min-w-0'>
-                <PostCard post={runtimePost} />
+                <FeedItem post={feedPost} />
               </li>
               {(idx + 1) % 4 === 0 ? <AdInList key={`ad-${p.url}-${idx}`} /> : null}
             </Fragment>

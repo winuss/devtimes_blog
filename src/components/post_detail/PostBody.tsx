@@ -1,6 +1,7 @@
 import { MdxComponents } from '../mdx';
 import { Post } from '@/config/types';
 import Link from 'next/link';
+import dayjs from 'dayjs';
 import { getRelatedPosts, getSeriesNav } from '@/lib/post';
 // @ts-expect-error no types
 import remarkA11yEmoji from '@fec/remark-a11y-emoji';
@@ -37,60 +38,65 @@ export const PostBody = async ({ post }: Props) => {
         components={MdxComponents}
       />
       {post.tags?.length ? (
-        <div className='not-prose mt-10 flex flex-wrap gap-2 border-t border-border/60 pt-8'>
+        <ul className='not-prose mt-12 flex flex-wrap gap-x-3 gap-y-1.5 text-[15px]'>
           {post.tags.map((t) => (
-            <Link
-              key={t}
-              href={`/?tag=${encodeURIComponent(t)}`}
-              className='rounded-full border border-border/80 bg-muted/40 px-3 py-1 text-sm font-medium text-foreground transition hover:border-pink-500/40 hover:bg-pink-50/80 hover:text-pink-700 dark:hover:bg-pink-950/40 dark:hover:text-pink-300'
-            >
-              #{t}
-            </Link>
+            <li key={t}>
+              <Link
+                href={`/?tag=${encodeURIComponent(t)}`}
+                className='text-muted-foreground transition-colors hover:text-foreground'
+              >
+                #{t}
+              </Link>
+            </li>
           ))}
-        </div>
+        </ul>
       ) : null}
-      {(series.prev || series.next) && (
-        <nav className='not-prose mt-10 flex flex-col gap-3 rounded-xl border border-border/70 bg-muted/30 p-4 sm:flex-row sm:items-center sm:justify-between dark:bg-muted/15'>
-          <div className='min-w-0 flex-1'>
-            {series.prev && (
-              <Link
-                href={series.prev.url}
-                className='block truncate text-sm font-medium text-foreground underline-offset-4 hover:underline'
-              >
-                ← 이전: {series.prev.title}
-              </Link>
-            )}
-          </div>
-          <div className='min-w-0 flex-1 text-right'>
-            {series.next && (
-              <Link
-                href={series.next.url}
-                className='block truncate text-sm font-medium text-foreground underline-offset-4 hover:underline'
-              >
-                다음: {series.next.title} →
-              </Link>
-            )}
-          </div>
+      {series.prev || series.next ? (
+        <nav
+          aria-label={`${post.series} 시리즈`}
+          className='not-prose mt-10 grid grid-cols-1 border-y border-border/70 sm:grid-cols-2 sm:divide-x sm:divide-border/70'
+        >
+          {series.prev ? (
+            <Link href={series.prev.url} className='group block py-4 sm:pr-5'>
+              <span className='text-[13px] text-muted-foreground'>이전 글</span>
+              <span className='mt-1 line-clamp-2 block text-[15px] font-medium leading-snug text-foreground group-hover:underline'>
+                {series.prev.title}
+              </span>
+            </Link>
+          ) : (
+            <span className='hidden sm:block' />
+          )}
+          {series.next ? (
+            <Link
+              href={series.next.url}
+              className='group block border-t border-border/70 py-4 sm:border-t-0 sm:pl-5 sm:text-right'
+            >
+              <span className='text-[13px] text-muted-foreground'>다음 글</span>
+              <span className='mt-1 line-clamp-2 block text-[15px] font-medium leading-snug text-foreground group-hover:underline'>
+                {series.next.title}
+              </span>
+            </Link>
+          ) : null}
         </nav>
-      )}
+      ) : null}
       {related.length ? (
-        <div className='not-prose mt-12'>
-          <h3 className='mb-4 text-sm font-semibold uppercase tracking-wider text-muted-foreground'>연관 글</h3>
-          <ul className='grid list-none grid-cols-1 gap-2'>
+        <section className='not-prose mt-14'>
+          <h2 className='text-[15px] font-semibold text-foreground'>같은 태그의 글</h2>
+          <ul className='mt-3 divide-y divide-border/70 border-y border-border/70'>
             {related.map((p) => (
               <li key={p.url}>
-                <Link
-                  href={p.url}
-                  className='group flex items-center rounded-lg border border-transparent px-3 py-2.5 text-sm text-foreground transition hover:border-border hover:bg-muted/40'
-                >
-                  <span className='line-clamp-2 group-hover:text-pink-600 dark:group-hover:text-pink-400'>
+                <Link href={p.url} className='group flex items-baseline justify-between gap-4 py-3.5'>
+                  <span className='line-clamp-2 text-[15px] leading-snug text-foreground group-hover:underline'>
                     {p.title}
                   </span>
+                  <time className='shrink-0 text-[13px] tabular-nums text-muted-foreground'>
+                    {dayjs(p.date).format('YYYY.MM.DD')}
+                  </time>
                 </Link>
               </li>
             ))}
           </ul>
-        </div>
+        </section>
       ) : null}
     </div>
   );
