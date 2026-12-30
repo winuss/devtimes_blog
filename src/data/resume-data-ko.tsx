@@ -6,10 +6,9 @@ export const RESUME_DATA_KO = {
   initials: '',
   location: '대한민국 서울특별시 (한국 표준시)',
   locationLink: 'https://www.google.com/maps/place/seoul',
-  about: '웹 개발자',
-  headline: '폭넓은 스택 경험과 AI 활용으로 문제 전체를 해결하는 개발자',
+  about: '프로덕트 엔지니어',
   summary:
-    '게임 플랫폼 및 매칭 시스템 개발 경험을 보유하고 있으며, 웹을 중심으로 서버, 데이터, 인프라까지 폭넓게 다룹니다. 데이터 기반 의사결정과 AI를 활용한 개발을 선호합니다. 현재 데브타임즈 웹사이트와 블로그를 운영하고 있습니다.',
+    '화면부터 서버, 데이터, 배포까지 제품 전체를 다루는 개발을 좋아합니다. 게임 플랫폼 및 매칭 시스템 개발 경험을 보유하고 있으며, 데이터 기반 의사결정과 AI를 활용한 개발을 선호합니다. 현재 데브타임즈 웹사이트와 블로그를 운영하고 있습니다.',
   avatarUrl: '/profile.jpg',
   contact: {
     email: 'niceyss@naver.com',

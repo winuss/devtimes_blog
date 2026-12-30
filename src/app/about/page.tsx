@@ -65,9 +65,7 @@ export default async function AboutPage() {
           <h1 className='text-[28px] font-bold leading-tight tracking-tight text-foreground sm:text-[32px]'>
             {RESUME_DATA.name}
           </h1>
-          <p className='mt-2 text-pretty break-keep text-[17px] font-medium leading-snug text-foreground/85 sm:text-[19px]'>
-            {RESUME_DATA.headline}
-          </p>
+          <p className='mt-0.5 text-[15px] text-muted-foreground'>{RESUME_DATA.about}</p>
           <p className='mt-4 text-[15px] text-foreground/85'>
             <a
               className='inline-flex items-center gap-x-1.5 hover:underline'
