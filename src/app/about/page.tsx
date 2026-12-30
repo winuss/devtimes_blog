@@ -65,7 +65,9 @@ export default async function AboutPage() {
           <h1 className='text-[28px] font-bold leading-tight tracking-tight text-foreground sm:text-[32px]'>
             {RESUME_DATA.name}
           </h1>
-          <p className='mt-0.5 text-[15px] text-muted-foreground'>{RESUME_DATA.about}</p>
+          <p className='mt-2 text-pretty break-keep text-[17px] font-medium leading-snug text-foreground/85 sm:text-[19px]'>
+            {RESUME_DATA.headline}
+          </p>
           <p className='mt-4 text-[15px] text-foreground/85'>
             <a
               className='inline-flex items-center gap-x-1.5 hover:underline'
@@ -119,7 +121,7 @@ export default async function AboutPage() {
       <Row label='About'>
         <p
           className={cn(
-            'text-pretty text-[16px] leading-[1.8] text-foreground/85 print:text-[12px]',
+            'text-pretty break-keep text-[16px] leading-[1.8] text-foreground/85 print:text-[12px]',
             DATAS.aboutClassName
           )}
         >
@@ -127,12 +129,19 @@ export default async function AboutPage() {
         </p>
       </Row>
 
-      <Row label='Intro'>
-        <p className='text-[16px] leading-relaxed text-foreground/85'>
-          Hi, I&apos;m <b className='text-foreground'>Yoo, Seongsu</b>
-          <br />
-          FE Developer 🚀 from Korea
-        </p>
+      <Row label='Skills'>
+        <div className='space-y-5'>
+          {RESUME_DATA.skills.map((group) => (
+            <div key={group.title}>
+              <h3 className='text-sm font-medium text-foreground'>{group.title}</h3>
+              <ul className='mt-2 flex flex-wrap gap-1.5'>
+                {group.items.map((item) => (
+                  <Chip key={item}>{item}</Chip>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
       </Row>
 
       <Row label='Interests'>
@@ -143,40 +152,10 @@ export default async function AboutPage() {
         </ul>
       </Row>
 
-      <Row label='Experienced'>
-        <div className='grid grid-cols-1 gap-5'>
-          {[
-            {
-              title: 'Framework & Library',
-              items: ['React, Next.js, Redux, TanStack Query', 'Node.js, Express, NestJS', 'Tailwind CSS, Shadcn UI'],
-            },
-            { title: 'Language', items: ['TypeScript, JavaScript', 'Python (Data / Scripting)'] },
-            { title: 'Tool', items: ['GitHub / Actions, Vercel', 'Docker, PNPM, ESLint/Prettier'] },
-          ].map((group) => (
-            <div key={group.title}>
-              <h3 className='text-sm font-medium text-foreground'>{group.title}</h3>
-              <ul className='mt-1.5 space-y-1 text-[15px] leading-snug text-muted-foreground'>
-                {group.items.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
-      </Row>
-
       <Row label='Etc'>
         <ul className='list-disc space-y-1 pl-5 text-[16px] leading-relaxed text-foreground/85 marker:text-muted-foreground'>
           <li>블로그/문서화를 통한 지식 공유를 즐깁니다.</li>
           <li>사용자 경험과 성능을 함께 개선하는 것을 선호합니다.</li>
-        </ul>
-      </Row>
-
-      <Row label='Skills'>
-        <ul className='flex flex-wrap gap-1.5'>
-          {RESUME_DATA.skills.map((skill) => (
-            <Chip key={skill}>{skill}</Chip>
-          ))}
         </ul>
       </Row>
 
