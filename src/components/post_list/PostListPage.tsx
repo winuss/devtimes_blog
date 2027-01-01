@@ -42,7 +42,7 @@ const PostListPage = async ({ tag, q }: PostListProps) => {
           <h1 className='text-balance text-[1.9rem] font-bold leading-[1.22] tracking-[-0.04em] text-foreground sm:text-[2.75rem]'>
             {blogName}
           </h1>
-          <p className='mt-3 text-[15px] leading-[1.6] text-muted-foreground sm:text-[16px]'>{blogDesc}</p>
+          <p className='mt-3 max-w-[30rem] text-pretty break-keep text-[15px] leading-[1.6] text-muted-foreground sm:text-[16px]'>{blogDesc}</p>
           <ul className='mt-5 flex gap-2 text-[13px] font-semibold'>
             {profileLinks.map((l) => (
               <li key={l.name}>

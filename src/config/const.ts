@@ -1,7 +1,8 @@
 export const baseDomain = 'https://blog.devtimes.com';
 
 export const blogName = 'DevTimes 개발 블로그';
-export const blogDesc = '개발 지식과 경험을 공유합니다.';
+export const blogDesc =
+  '개발 지식과 경험, 그리고 개발자가 알아야 할 소식을 원문까지 확인해 풀어드립니다.';
 
 // 본 사이트. 헤더와 푸터 메뉴를 함께 쓴다
 export const mainSite = 'https://devtimes.com/ko';
