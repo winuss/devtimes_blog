@@ -2,6 +2,7 @@
  * Harness Engineering: 포스트를 모델/수동 편집에 맡기지 않고
  * 구조적 제약(필수 필드·슬러그 유일성)으로 실패를 빌드 전에 차단합니다.
  */
+const path = require('path');
 const fs = require('fs-extra');
 const matter = require('gray-matter');
 const { getPostMdxPaths, parsePostLocation } = require('./lib/post-paths');
@@ -162,6 +163,12 @@ async function main() {
 
     if (!CATEGORY_IDS.includes(data.category)) {
       errors.push(`${fileLabel}: 필수 필드 category는 ${CATEGORY_IDS.join(' | ')} 중 하나여야 합니다.`);
+    }
+
+    // 파일 없이 주소만 적힌 썸네일은 목록에서 깨진 그림으로 보인다
+    if (typeof data.thumbnail === 'string' && data.thumbnail.startsWith('/')) {
+      const file = path.join(process.cwd(), 'public', decodeURIComponent(data.thumbnail));
+      if (!fs.existsSync(file)) errors.push(`${fileLabel}: thumbnail 파일이 없습니다 (public${data.thumbnail}).`);
     }
 
     errors.push(...validateTags(data.tags, fileLabel));
