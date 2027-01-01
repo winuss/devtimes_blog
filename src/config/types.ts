@@ -78,7 +78,6 @@ export interface Project extends ProjectMatter {
 
 export const DATAS = {
   data: RESUME_DATA_KO,
-  aboutClassName: 'sm:whitespace-pre-wrap whitespace-normal',
 };
 
 export type Locale = keyof typeof DATAS;

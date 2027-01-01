@@ -1,27 +1,24 @@
 import { Metadata } from 'next';
 
+import ContactLinks from '@/components/about/ContactLinks';
 import ProjectList from '@/components/about/project-list';
-import CopyLinkButton from '@/components/common/CopyLinkButton';
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { Button } from '@/components/ui/button';
-import * as D from '@/components/ui/dialog';
-import { Input } from '@/components/ui/input';
 import { blogLocale, blogName, blogThumbnailURL, CONTENT_WIDTH_CLASS, rssAlternateTypes } from '@/config/const';
 import { DATAS } from '@/config/types';
 import { getSortedProjectList } from '@/lib/project';
 import { cn } from '@/lib/utils';
-import { GlobeIcon, MailIcon } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 
 export function generateMetadata(): Metadata {
   const data = DATAS.data;
   const title = `${data.name} | ${data.about}`;
+  const description = `${data.summary} ${data.detail}`;
   return {
     title,
-    description: data.summary,
+    description,
     alternates: { canonical: '/about', types: rssAlternateTypes },
     openGraph: {
       title,
-      description: data.summary,
+      description,
       siteName: blogName,
       url: '/about',
       locale: blogLocale,
@@ -31,135 +28,101 @@ export function generateMetadata(): Metadata {
     twitter: {
       card: 'summary_large_image',
       title,
-      description: data.summary,
+      description,
       images: [blogThumbnailURL],
     },
   };
 }
 
-// 소개 페이지 한 줄: 왼쪽 라벨, 오른쪽 내용. 모바일에서는 위아래로 쌓인다.
-const Row = ({ label, children, className }: { label: string; children: React.ReactNode; className?: string }) => (
-  <section
-    className={cn(
-      'grid grid-cols-1 gap-3 border-t border-border/70 py-8 sm:grid-cols-[8rem_1fr] sm:gap-8 print:py-4',
-      className
-    )}
-  >
-    <h2 className='text-[15px] font-semibold text-foreground'>{label}</h2>
-    <div className='min-w-0'>{children}</div>
+const Section = ({ title, children, className }: { title: string; children: React.ReactNode; className?: string }) => (
+  <section className={cn('mt-14 print:mt-8', className)}>
+    <h2 className='text-[20px] font-bold tracking-[-0.03em] text-foreground'>{title}</h2>
+    <div className='mt-4'>{children}</div>
   </section>
 );
 
-const Chip = ({ children }: { children: React.ReactNode }) => (
-  <li className='rounded-full bg-tile px-3 py-1.5 text-[13px] font-medium text-foreground/85'>{children}</li>
-);
-
 export default async function AboutPage() {
-  const RESUME_DATA = DATAS.data;
+  const { name, about, location, summary, detail, contact, apps, skills } = DATAS.data;
   const projectList = await getSortedProjectList();
   return (
     <div className={cn(CONTENT_WIDTH_CLASS, 'pb-20 pt-8 sm:pt-12 print:p-12 print:pt-0')}>
-      {/* 목록 첫 화면의 프로필과 같은 모양 */}
-      <header className='flex items-start justify-between gap-6 pb-8'>
+      {/* 목록 첫 화면의 머리말과 같은 모양 */}
+      <header className='flex items-start justify-between gap-6'>
         <div className='min-w-0'>
           <h1 className='text-[1.9rem] font-bold leading-[1.22] tracking-[-0.04em] text-foreground sm:text-[2.75rem]'>
-            {RESUME_DATA.name}
+            {name}
           </h1>
-          <p className='mt-2 text-[15px] text-muted-foreground sm:text-[16px]'>{RESUME_DATA.about}</p>
-          <p className='mt-4 text-[15px] text-foreground/85'>
-            <a
-              className='inline-flex items-center gap-x-1.5 hover:underline'
-              href={RESUME_DATA.locationLink}
-              target='_blank'
-              rel='noopener noreferrer'
-            >
-              <GlobeIcon className='size-3.5 text-muted-foreground' aria-hidden /> {RESUME_DATA.location}
-            </a>
+          <p className='mt-3 text-[15px] leading-[1.6] text-muted-foreground sm:text-[16px]'>
+            {about} · {location}
           </p>
-          <div className='mt-4 flex gap-2 print:hidden'>
-            {RESUME_DATA.contact.social.map((social) => (
-              <Button key={social.name} className='size-9 rounded-full' variant='outline' size='icon' asChild>
-                <a href={social.url} target='_blank' rel='noopener noreferrer' aria-label={social.name}>
-                  <social.icon className='size-4' />
-                </a>
-              </Button>
-            ))}
-            {RESUME_DATA.contact.email && (
-              <D.Dialog>
-                <D.DialogTrigger asChild>
-                  <Button className='size-9 rounded-full' variant='outline' size='icon' aria-label='이메일 주소 보기'>
-                    <MailIcon className='size-4' />
-                  </Button>
-                </D.DialogTrigger>
-                <D.DialogContent className='max-w-[300px]'>
-                  <D.DialogHeader>
-                    <D.DialogTitle className='p-0'>이메일 주소</D.DialogTitle>
-                    <D.DialogDescription></D.DialogDescription>
-                  </D.DialogHeader>
-                  <div className='flex items-center space-x-2'>
-                    <div className='grid flex-1 gap-2'>
-                      <label htmlFor='link' className='sr-only'>
-                        이메일 주소
-                      </label>
-                      <Input id='link' defaultValue={RESUME_DATA.contact.email} readOnly />
-                    </div>
-                    <CopyLinkButton variant='default' url={RESUME_DATA.contact.email} className='p-3' />
-                  </div>
-                </D.DialogContent>
-              </D.Dialog>
-            )}
-          </div>
+          {contact.visible ? <ContactLinks /> : null}
         </div>
-        <Avatar className='size-16 shrink-0 dark:ring-1 dark:ring-white/15 sm:size-[96px]'>
-          <AvatarImage alt={RESUME_DATA.name} src={RESUME_DATA.avatarUrl} />
-          <AvatarFallback>{RESUME_DATA.initials}</AvatarFallback>
-        </Avatar>
+        <img
+          src='/profile.png'
+          alt={name}
+          width={96}
+          height={96}
+          className='size-16 shrink-0 rounded-full object-cover dark:ring-1 dark:ring-white/15 sm:size-[96px]'
+        />
       </header>
 
-      <Row label='About'>
-        <p
-          className={cn(
-            'text-pretty break-keep text-[16px] leading-[1.8] text-foreground/85 print:text-[12px]',
-            DATAS.aboutClassName
-          )}
-        >
-          {RESUME_DATA.summary}
+      <div className='mt-10 space-y-4 text-pretty break-keep print:text-[12px]'>
+        <p className='text-[18px] font-medium leading-[1.75] tracking-[-0.01em] text-foreground sm:text-[20px]'>
+          {summary}
         </p>
-      </Row>
+        <p className='text-[16px] leading-[1.75] text-muted-foreground'>{detail}</p>
+      </div>
 
-      <Row label='Skills'>
-        <div className='space-y-5'>
-          {RESUME_DATA.skills.map((group) => (
-            <div key={group.title}>
-              <h3 className='text-sm font-medium text-foreground'>{group.title}</h3>
-              <ul className='mt-2 flex flex-wrap gap-1.5'>
-                {group.items.map((item) => (
-                  <Chip key={item}>{item}</Chip>
-                ))}
-              </ul>
+      <Section title='만들고 있는 앱'>
+        <ul className='grid grid-cols-1 gap-2 sm:grid-cols-2 sm:gap-3'>
+          {apps.map((app) => (
+            <li key={app.name} className='min-w-0'>
+              <a
+                href={app.url}
+                target='_blank'
+                rel='noopener noreferrer'
+                className='group flex h-full items-center gap-4 rounded-[22px] bg-tile p-4 outline-none transition-colors hover:bg-foreground/10 focus-visible:ring-2 focus-visible:ring-ring'
+              >
+                <img
+                  src={app.icon}
+                  alt=''
+                  width={52}
+                  height={52}
+                  loading='lazy'
+                  className='size-[52px] shrink-0 rounded-[14px] bg-background object-cover'
+                />
+                <span className='min-w-0 flex-1'>
+                  <span className='block text-[16px] font-bold tracking-[-0.02em] text-foreground'>{app.name}</span>
+                  <span className='mt-0.5 block break-keep text-[14px] leading-[1.5] text-muted-foreground'>
+                    {app.tagline}
+                  </span>
+                </span>
+                <ArrowUpRight
+                  className='size-4 shrink-0 text-muted-foreground transition-colors group-hover:text-foreground print:hidden'
+                  aria-hidden
+                />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </Section>
+
+      <Section title='다루는 기술'>
+        <dl className='divide-y divide-border rounded-[22px] bg-tile px-5 sm:px-6'>
+          {skills.map((group) => (
+            <div key={group.title} className='grid grid-cols-1 gap-1 py-4 sm:grid-cols-[9rem_1fr] sm:gap-6'>
+              <dt className='text-[14px] leading-[1.7] text-muted-foreground'>{group.title}</dt>
+              <dd className='text-[15px] font-medium leading-[1.7] text-foreground'>{group.items.join(', ')}</dd>
             </div>
           ))}
-        </div>
-      </Row>
+        </dl>
+      </Section>
 
-      <Row label='Interests'>
-        <ul className='flex flex-wrap gap-1.5'>
-          {['ML', 'DL', 'PWA', 'WebAssembly', 'Socket.io', 'Flutter'].map((t) => (
-            <Chip key={t}>{t}</Chip>
-          ))}
-        </ul>
-      </Row>
-
-      <Row label='Etc'>
-        <ul className='list-disc space-y-1 pl-5 text-[16px] leading-relaxed text-foreground/85 marker:text-muted-foreground'>
-          <li>블로그/문서화를 통한 지식 공유를 즐깁니다.</li>
-          <li>사용자 경험과 성능을 함께 개선하는 것을 선호합니다.</li>
-        </ul>
-      </Row>
-
-      <Row label='Projects' className='print-force-new-page scroll-mb-16'>
-        <ProjectList list={projectList} />
-      </Row>
+      {projectList.length ? (
+        <Section title='프로젝트' className='print-force-new-page scroll-mb-16'>
+          <ProjectList list={projectList} />
+        </Section>
+      ) : null}
     </div>
   );
 }
