@@ -13,7 +13,7 @@ export const Footer = () => {
               <Logo className='size-5' />
               <span className='text-[16px] font-bold tracking-[-0.03em]'>DevTimes</span>
             </a>
-            <p className='mt-3 max-w-[22rem] text-pretty break-keep text-[14px] leading-[1.6] text-muted-foreground'>{blogDesc}</p>
+            <p className='mt-3 text-pretty break-keep text-[14px] leading-[1.6] text-muted-foreground'>{blogDesc}</p>
           </div>
           <SocialLinks />
         </div>
