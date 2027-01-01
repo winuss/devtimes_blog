@@ -1,0 +1,41 @@
+{
+  "categories": [
+    { "id": "ai", "name": "AI" },
+    { "id": "security", "name": "보안" },
+    { "id": "web", "name": "웹" },
+    { "id": "data", "name": "데이터" },
+    { "id": "etc", "name": "그 외" }
+  ],
+  "tags": [
+    "LLM",
+    "Agent",
+    "Claude",
+    "OpenAI",
+    "Gemini",
+    "오픈 모델",
+    "AI 코딩",
+    "AI 산업",
+    "Linux",
+    "암호·인증서",
+    "개인정보",
+    "React",
+    "Next.js",
+    "JavaScript",
+    "Angular",
+    "Python",
+    "pandas",
+    "머신러닝",
+    "자연어 처리",
+    "Kafka"
+  ],
+  "legacyCategories": {
+    "react": "web",
+    "javascript": "web",
+    "angular": "web",
+    "tools": "web",
+    "python": "data",
+    "datalake": "data",
+    "ops": "etc",
+    "life": "etc"
+  }
+}

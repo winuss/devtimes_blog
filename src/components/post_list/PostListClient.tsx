@@ -9,7 +9,7 @@ import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import { SearchX, X } from 'lucide-react';
 
-import { CATEGORY_DISPLAY_NAMES } from '@/config/const';
+import { getCategoryPublicName, resolveFilters } from '@/config/taxonomy';
 import { PostCardSlide } from '@/config/types';
 import { useHydratedSearchParams } from '@/hook/useHydratedSearchParams';
 
@@ -36,16 +36,17 @@ const PAGE_SIZE = 12;
 
 interface Props {
   categoryTabs: { dir: string; label: string }[];
-  tagFilter?: ReactNode;
 }
 
-export default function PostListClient({ categoryTabs, tagFilter }: Props) {
+export default function PostListClient({ categoryTabs }: Props) {
   const router = useRouter();
   const pathname = usePathname();
   const { searchParams, hydrated } = useHydratedSearchParams();
   const q = searchParams.get('q') || '';
-  const tag = searchParams.get('tag') || '';
-  const category = searchParams.get('category') || '';
+  const { category, tag, keyword } = resolveFilters(
+    searchParams.get('category') || '',
+    searchParams.get('tag') || ''
+  );
   const page = Math.max(1, Number(searchParams.get('page') || '1'));
 
   const [allPosts, setAllPosts] = useState<SearchIndexPost[]>([]);
@@ -102,10 +103,12 @@ export default function PostListClient({ categoryTabs, tagFilter }: Props) {
 
   const filtered = useMemo(() => {
     const byCategory = (p: SearchIndexPost) => (category ? p.categoryPath === category : true);
-    const byTag = (p: SearchIndexPost) => (tag ? (p.tags || []).map((t) => t.toLowerCase()).includes(tag.toLowerCase()) : true);
+    const byTag = (p: SearchIndexPost) => (tag ? (p.tags || []).includes(tag) : true);
     const byQuery = (p: SearchIndexPost) => (q ? p.searchText.toLowerCase().includes(q.toLowerCase()) : true);
-    return allPosts.filter((p) => byCategory(p) && byTag(p) && byQuery(p));
-  }, [allPosts, tag, q, category]);
+    const byKeyword = (p: SearchIndexPost) =>
+      keyword ? p.searchText.toLowerCase().includes(keyword.toLowerCase()) : true;
+    return allPosts.filter((p) => byCategory(p) && byTag(p) && byKeyword(p) && byQuery(p));
+  }, [allPosts, tag, keyword, q, category]);
 
   const sorted = useMemo(() => {
     // 작성일 최신순 정렬 (내림차순)
@@ -121,13 +124,6 @@ export default function PostListClient({ categoryTabs, tagFilter }: Props) {
   const start = (page - 1) * PAGE_SIZE;
   const items = sorted.slice(start, start + PAGE_SIZE);
 
-  const getCategoryPublicName = (dir: string) =>
-    CATEGORY_DISPLAY_NAMES[dir] ??
-    dir
-      .split('_')
-      .map((token) => (token ? token[0].toUpperCase() + token.slice(1) : token))
-      .join(' ');
-
   const removeParam = (key: string) => {
     const params = new URLSearchParams(searchParams.toString());
     params.delete(key);
@@ -138,7 +134,7 @@ export default function PostListClient({ categoryTabs, tagFilter }: Props) {
 
   const activeFilters = [
     q && { key: 'q', label: `"${q}"` },
-    tag && { key: 'tag', label: `#${tag}` },
+    (tag || keyword) && { key: 'tag', label: `#${tag || keyword}` },
   ].filter(Boolean) as { key: string; label: string }[];
 
   const estimateReadingMinutes = (text: string) => {
@@ -162,21 +158,19 @@ export default function PostListClient({ categoryTabs, tagFilter }: Props) {
     return text.replace(pattern, '');
   };
 
-  const tabs = (
-    <div className='mt-9 flex items-center justify-between gap-2'>
+  // 왼쪽에 글 개수, 오른쪽 끝에 카테고리 탭
+  const toolbar = (count: ReactNode) => (
+    <div className='mt-9 flex items-center justify-between gap-3 pb-3'>
+      <div className='shrink-0 text-sm text-muted-foreground'>{count}</div>
       {/* key: 첫 로딩에서 '전체'에서 미끄러져 오지 않고 바로 제자리에 나오게 한다 */}
       <CategoryTabs key={hydrated ? 'ready' : 'static'} tabs={categoryTabs} current={category} />
-      {tagFilter}
     </div>
   );
 
   if (isLoading)
     return (
       <section aria-busy='true'>
-        {tabs}
-        <div className='flex min-h-12 items-center py-3'>
-          <div className='h-4 w-16 animate-pulse rounded-md bg-tile' />
-        </div>
+        {toolbar(<div className='h-4 w-12 animate-pulse rounded-md bg-tile' />)}
         <ul className='list-none space-y-3'>
           {Array.from({ length: 6 }).map((_, idx) => (
             <li key={idx} className='min-w-0'>
@@ -196,30 +190,32 @@ export default function PostListClient({ categoryTabs, tagFilter }: Props) {
 
   return (
     <section>
-      {tabs}
-      <div className='flex min-h-12 flex-wrap items-center gap-2 py-3 text-sm text-muted-foreground'>
-        <span>
-          {activeFilters.length ? '검색 결과 ' : '글 '}
-          <strong className='font-semibold tabular-nums text-foreground'>{total}</strong>개
-        </span>
-        {activeFilters.map((f) => (
-          <button
-            key={f.key}
-            type='button'
-            onClick={() => removeParam(f.key)}
-            className='inline-flex items-center gap-1 rounded-full bg-tile py-1 pl-3 pr-2 text-xs font-semibold text-foreground transition-colors hover:bg-foreground hover:text-background'
-            aria-label={`${f.label} 필터 해제`}
-          >
-            {f.label}
-            <X className='size-3.5 opacity-60' aria-hidden />
-          </button>
-        ))}
-        {activeFilters.length > 1 ? (
-          <Link href='/' className='text-xs underline-offset-4 hover:text-foreground hover:underline'>
-            모두 해제
-          </Link>
-        ) : null}
-      </div>
+      {toolbar(
+        <>
+          글 <strong className='font-semibold tabular-nums text-foreground'>{total}</strong>개
+        </>
+      )}
+      {activeFilters.length ? (
+        <div className='flex flex-wrap items-center gap-2 pb-3 text-sm text-muted-foreground'>
+          {activeFilters.map((f) => (
+            <button
+              key={f.key}
+              type='button'
+              onClick={() => removeParam(f.key)}
+              className='inline-flex items-center gap-1 rounded-full bg-tile py-1 pl-3 pr-2 text-xs font-semibold text-foreground transition-colors hover:bg-foreground hover:text-background'
+              aria-label={`${f.label} 필터 해제`}
+            >
+              {f.label}
+              <X className='size-3.5 opacity-60' aria-hidden />
+            </button>
+          ))}
+          {activeFilters.length > 1 ? (
+            <Link href='/' className='text-xs underline-offset-4 hover:text-foreground hover:underline'>
+              모두 해제
+            </Link>
+          ) : null}
+        </div>
+      ) : null}
 
       {total === 0 ? (
         <div className='flex flex-col items-center gap-2 rounded-[22px] bg-tile px-6 py-16 text-center'>

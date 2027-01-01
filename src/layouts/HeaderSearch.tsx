@@ -4,7 +4,7 @@ import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from 'rea
 
 import { useRouter } from 'next/navigation';
 
-import { CATEGORY_DISPLAY_NAMES } from '@/config/const';
+import { getCategoryPublicName } from '@/config/taxonomy';
 import { cn } from '@/lib/utils';
 import * as DialogPrimitive from '@radix-ui/react-dialog';
 import dayjs from 'dayjs';
@@ -145,9 +145,6 @@ const makeSnippet = (post: SearchIndexPost, terms: string[]) => {
   const start = Math.max(0, idx - 30);
   return `${start > 0 ? '…' : ''}${source.slice(start, start + 120).trim()}…`;
 };
-
-const categoryName = (dir: string) =>
-  CATEGORY_DISPLAY_NAMES[dir] ?? dir.charAt(0).toUpperCase() + dir.slice(1);
 
 const Kbd = ({ children, className }: { children: React.ReactNode; className?: string }) => (
   <kbd
@@ -466,7 +463,7 @@ export const HeaderSearch = () => {
                             <Highlight text={makeSnippet(post, terms)} terms={terms} />
                           </p>
                           <p className='mt-1 text-[11px] text-muted-foreground/80'>
-                            {categoryName(post.categoryPath)}
+                            {getCategoryPublicName(post.categoryPath)}
                             {post.date ? ` · ${dayjs(post.date).format('YYYY.MM.DD')}` : ''}
                           </p>
                         </div>

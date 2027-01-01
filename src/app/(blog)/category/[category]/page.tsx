@@ -1,35 +1,36 @@
 import { Metadata } from 'next';
 
 import { redirect } from 'next/navigation';
-import { baseDomain, blogName, blogThumbnailURL } from '@/config/const';
-import { getCategoryList, getCategoryPublicName } from '@/lib/post';
+import { blogName, blogThumbnailURL } from '@/config/const';
+import {
+  CATEGORIES,
+  getCategoryPublicName,
+  LEGACY_CATEGORY_IDS,
+  resolveCategory,
+} from '@/config/taxonomy';
 
 type Props = {
   params: Promise<{ category: string }>;
-  searchParams: Promise<{ page?: string; tag?: string; q?: string }>;
 };
 
 // 허용된 param 외 접근시 404
 export const dynamicParams = false;
 export const dynamic = 'force-static';
 
+// 예전 카테고리 주소(/category/react 등)도 계속 열리게 한다
 export function generateStaticParams() {
-  const categoryList = getCategoryList();
-  const paramList = categoryList.map((category) => ({ category }));
-  return paramList;
+  return [...CATEGORIES.map((c) => c.id), ...LEGACY_CATEGORY_IDS].map((category) => ({ category }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { category } = await params;
-  const cg = getCategoryPublicName(category);
-  const title = `${cg} | ${blogName}`;
-  const url = `${baseDomain}/${category}`;
+  const title = `${getCategoryPublicName(category)} | ${blogName}`;
 
   return {
     title,
     openGraph: {
       title,
-      url,
+      url: `/?category=${resolveCategory(category)}`,
       images: [blogThumbnailURL],
     },
     twitter: {
@@ -39,28 +40,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-const CategoryPage = async ({ params, searchParams }: Props) => {
-  const categoryToTag: Record<string, string> = {
-    react: 'react',
-    python: 'python',
-    ops: 'ops',
-    javascript: 'javascript',
-    ai: 'ai',
-    angular: 'angular',
-    datalake: 'datalake',
-  };
-
+const CategoryPage = async ({ params }: Props) => {
   const { category } = await params;
-  const searchParamsData = await searchParams;
-  const mappedTag = categoryToTag[category];
-
-  const qs = new URLSearchParams();
-  if (searchParamsData?.q) qs.set('q', searchParamsData.q);
-  if (searchParamsData?.tag) qs.set('tag', searchParamsData.tag);
-  else if (mappedTag) qs.set('tag', mappedTag);
-
-  const target = qs.toString() ? `/?${qs.toString()}` : '/';
-  redirect(target);
+  redirect(`/?category=${resolveCategory(category)}`);
 };
 
 export default CategoryPage;

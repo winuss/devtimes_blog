@@ -13,7 +13,7 @@ import {
 } from '@/config/const';
 
 type Props = {
-  searchParams: Promise<{ page?: string; tag?: string; q?: string }>;
+  searchParams: Promise<{ page?: string }>;
 };
 
 export const dynamic = 'force-static';
@@ -45,8 +45,6 @@ const websiteJsonLd = {
 const Blog = async ({ searchParams }: Props) => {
   const params = await searchParams;
   const page = Number(params?.page || '1');
-  const tag = params?.tag;
-  const q = params?.q;
   if (Number.isNaN(page) || page < 1) redirect('/');
   return (
     <div className='min-h-[calc(100vh-4rem)]'>
@@ -54,7 +52,7 @@ const Blog = async ({ searchParams }: Props) => {
         type='application/ld+json'
         dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
       />
-      <PostListPage page={page} tag={tag} q={q} />
+      <PostListPage />
     </div>
   );
 };

@@ -42,7 +42,7 @@ async function generate() {
 
   const posts = [];
   for (const mdxPath of mdxFiles) {
-    const { categoryPath, slug } = parsePostLocation(mdxPath);
+    const { slug } = parsePostLocation(mdxPath);
     const url = `/${slug}`;
 
     const file = await fs.readFile(mdxPath, 'utf8');
@@ -51,7 +51,7 @@ async function generate() {
     posts.push({
       url,
       slug,
-      categoryPath,
+      categoryPath: data.category || '',
       title: data.title || '',
       desc: data.desc || data.description || '',
       tags: Array.isArray(data.tags) ? data.tags : [],
@@ -73,7 +73,7 @@ async function generate() {
   const crypto = require('crypto');
   const contentHash = crypto
     .createHash('md5')
-    .update(JSON.stringify(posts.map((p) => ({ title: p.title, date: p.date, content: p.content, cards: p.cards }))))
+    .update(JSON.stringify(posts.map((p) => ({ title: p.title, date: p.date, category: p.categoryPath, tags: p.tags, content: p.content, cards: p.cards }))))
     .digest('hex')
     .substring(0, 8);
 

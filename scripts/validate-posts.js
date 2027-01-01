@@ -6,6 +6,10 @@ const fs = require('fs-extra');
 const matter = require('gray-matter');
 const { getPostMdxPaths, parsePostLocation } = require('./lib/post-paths');
 
+const taxonomy = require('../src/config/taxonomy.json');
+
+const CATEGORY_IDS = taxonomy.categories.map((c) => c.id);
+const TAGS_MAX = 3;
 const TITLE_MAX = 200;
 const DESC_MAX = 500;
 
@@ -31,8 +35,11 @@ function validateTags(tags, fileLabel) {
   tags.forEach((t, i) => {
     if (typeof t !== 'string' || t.trim() === '') {
       errors.push(`${fileLabel}: tags[${i}]는 비어 있지 않은 문자열이어야 합니다.`);
+    } else if (!taxonomy.tags.includes(t)) {
+      errors.push(`${fileLabel}: "${t}"는 정해진 태그가 아닙니다. src/config/taxonomy.json의 tags에서 고릅니다.`);
     }
   });
+  if (tags.length > TAGS_MAX) errors.push(`${fileLabel}: tags는 ${TAGS_MAX}개 이하여야 합니다.`);
   return errors;
 }
 
@@ -151,6 +158,10 @@ async function main() {
 
     if (!isNonEmptyString(content) || content.trim().length < 10) {
       errors.push(`${fileLabel}: 본문이 너무 짧거나 비어 있습니다.`);
+    }
+
+    if (!CATEGORY_IDS.includes(data.category)) {
+      errors.push(`${fileLabel}: 필수 필드 category는 ${CATEGORY_IDS.join(' | ')} 중 하나여야 합니다.`);
     }
 
     errors.push(...validateTags(data.tags, fileLabel));

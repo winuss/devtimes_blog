@@ -22,6 +22,8 @@ export interface PostMatter {
   dateString: string;
   thumbnail?: string;
   desc: string;
+  /** taxonomy.json에 있는 카테고리 id */
+  category: string;
   tags?: string[];
   series?: string;
   seriesOrder?: number;

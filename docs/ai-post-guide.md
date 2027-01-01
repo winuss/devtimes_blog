@@ -44,7 +44,7 @@ AI가 쓴 정리 문서가 아니라, 블로그 주인(현업 개발자)이 읽�
 
 ## 4. 파일 구조와 프런트매터
 
-- 경로: `src/posts/ai/news/{slug}/content.mdx`. URL은 `/{slug}`이므로 **slug는 전체 글에서 유일해야 한다.** 카테고리는 첫 폴더(`ai`)로 정해진다.
+- 경로: `src/posts/ai/news/{slug}/content.mdx`. URL은 `/{slug}`이므로 **slug는 전체 글에서 유일해야 한다.** 카테고리는 폴더가 아니라 frontmatter의 `category`로 정해진다. 보안 소식도 이 폴더에 두고 `category: security`로 적는다.
 - 공통 제약은 `.cursor/rules/post-mdx-harness.mdc`를 따른다.
 
 ```yaml
@@ -52,16 +52,18 @@ AI가 쓴 정리 문서가 아니라, 블로그 주인(현업 개발자)이 읽�
 title: "사람이 붙일 법한 제목 (200자 이하)"
 date: 2026-09-23
 desc: "평어체 1~2문장 요약 (500자 이하)"
-tags:
-  - AI
-  - OpenAI      # 관련 태그 3~7개, 영어 단어
-  - Trend
+category: ai      # ai | security | web | data | etc
+tags:             # src/config/taxonomy.json의 tags에서 1~3개
+  - OpenAI
+  - LLM
 ---
 ```
 
 - SEO 기준:
-  - `title`은 검색 결과에서 잘리지 않게 40자 안팎으로 쓰고, 핵심 키워드(모델명·제품명)를 앞쪽에 둔다. 페이지 제목 뒤에 ` | DevTimes Blog`가 자동으로 붙는다.
+  - `title`은 검색 결과에서 잘리지 않게 40자 안팎으로 쓰고, 핵심 키워드(모델명·제품명)를 앞쪽에 둔다. 페이지 제목 뒤에 ` | DevTimes 블로그`가 자동으로 붙는다.
   - `desc`는 80~120자로 쓰고 제목을 반복하지 않는다. meta description, og, RSS, JSON-LD에 그대로 쓰인다.
+  - `category`는 글의 주된 이야기로 고른다. 취약점·인증서·개인정보처럼 지켜야 할 일이 중심이면 AI가 등장해도 `security`다.
+  - `tags`는 정해진 목록에서만 고르고, 카테고리와 같은 이름은 쓰지 않는다. 맞는 게 없으면 비워 둔다. 같은 주제의 글이 2개 이상 쌓일 때만 목록에 새 태그를 더한다.
   - `tags`는 meta keywords, `article:tag`, JSON-LD keywords로 들어간다.
   - canonical, og, JSON-LD(BlogPosting·BreadcrumbList)는 `src/app/(blog)/[slug]/page.tsx`에서 자동으로 만든다. 글에서 따로 할 건 없다.
 - 이미지를 쓰면 글 폴더에 넣고 `/posts/ai/news/{slug}/파일명` 절대경로로 참조한다. 썸네일은 선택이다.

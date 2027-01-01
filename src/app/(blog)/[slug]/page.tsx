@@ -21,7 +21,7 @@ import { Post } from '@/config/types';
 import { getPostDetail, getPostPaths, parsePostAbstract, parseToc } from '@/lib/post';
 
 type Props = {
-  params: Promise<{ category: string; slug: string }>;
+  params: Promise<{ slug: string }>;
 };
 
 // 허용된 param 외 접근시 404
@@ -34,11 +34,11 @@ const getImageURL = (post: Post) =>
 const toISO = (value?: Date | string) => (value ? new Date(value).toISOString() : undefined);
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { category, slug } = await params;
-  const post = await getPostDetail(category, slug);
+  const { slug } = await params;
+  const post = await getPostDetail(slug);
   if (!post) return {};
 
-  const title = `${post.title} | DevTimes Blog`;
+  const title = `${post.title} | ${blogName}`;
   const imageURL = getImageURL(post);
 
   return {
@@ -108,13 +108,13 @@ export function generateStaticParams() {
   const postPaths: string[] = getPostPaths();
   const paramList = postPaths
     .map((path) => parsePostAbstract(path))
-    .map((item) => ({ category: item.categoryPath, slug: item.slug }));
+    .map((item) => ({ slug: item.slug }));
   return paramList;
 }
 
 const PostDetail = async ({ params }: Props) => {
-  const { category, slug } = await params;
-  const post = await getPostDetail(category, slug);
+  const { slug } = await params;
+  const post = await getPostDetail(slug);
 
   if (post == null) return null;
 

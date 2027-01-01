@@ -1,5 +1,5 @@
 import { HeadingItem, Post, PostMatter } from '@/config/types';
-import { CATEGORY_DISPLAY_NAMES } from '@/config/const';
+import { getCategoryPublicName } from '@/config/taxonomy';
 import dayjs from 'dayjs';
 import fs from 'fs';
 import { sync } from 'glob';
@@ -27,19 +27,8 @@ const parsePost = async (postPath: string): Promise<Post> => {
 };
 
 // MDX의 개요 파싱
-// url, cg path, cg name, slug
+// url, slug (카테고리는 폴더가 아니라 frontmatter의 category로 정한다)
 export const parsePostAbstract = (postPath: string) => {
-  // const normalizedPath = postPath.split(path.sep).join('/');
-  // const filePath = normalizedPath
-  //   .slice(normalizedPath.indexOf(BASE_PATH))
-  //   .replace(`${BASE_PATH}/`, '')
-  //   .replace('.mdx', '');
-
-  // const [categoryPath, slug] = filePath.split('/');
-  // const url = `/${categoryPath}/${slug}`;
-  // const categoryPublicName = getCategoryPublicName(categoryPath);
-  // return { url, categoryPath, categoryPublicName, slug };
-
   const normalizedPath = postPath.split(path.sep).join('/');
   const filePath = normalizedPath
     .slice(normalizedPath.indexOf(BASE_PATH))
@@ -48,10 +37,8 @@ export const parsePostAbstract = (postPath: string) => {
 
   const segments = filePath.split('/');
   const slug = segments[segments.length - 1];
-  const categoryPath = segments[0];
-  const categoryPublicName = getCategoryPublicName(categoryPath);
   const url = `/${slug}`;
-  return { url, slug, categoryPath, categoryPublicName };
+  return { url, slug };
 };
 
 // MDX detail
@@ -62,7 +49,9 @@ const parsePostDetail = async (postPath: string) => {
   const readingMinutes = Math.ceil(readingTime(content).minutes);
   const dateString = dayjs(grayMatter.date).locale('ko').format('YYYY년 MM월 DD일');
   const excerpt = generateExcerpt(content, 320);
-  return { ...grayMatter, dateString, content, readingMinutes, excerpt };
+  const categoryPath = grayMatter.category;
+  const categoryPublicName = getCategoryPublicName(categoryPath);
+  return { ...grayMatter, categoryPath, categoryPublicName, dateString, content, readingMinutes, excerpt };
 };
 
 // 간단한 excerpt 생성기: 코드블록/HTML 제거 후 앞부분만 추출
@@ -97,14 +86,6 @@ const generateExcerpt = (raw: string, maxLen = 240) => {
   const lastSpace = sliced.lastIndexOf(' ');
   return (lastSpace > 0 ? sliced.slice(0, lastSpace) : sliced).concat('…');
 };
-
-// category folder name을 public name으로 변경 : dir_name -> Dir Name
-export const getCategoryPublicName = (dirPath: string) =>
-  CATEGORY_DISPLAY_NAMES[dirPath] ??
-  dirPath
-    .split('_')
-    .map((token) => token[0].toUpperCase() + token.slice(1, token.length))
-    .join(' ');
 
 // post를 날짜 최신순으로 정렬
 const sortPostList = (PostList: Post[]) => {
@@ -153,15 +134,6 @@ export const queryPosts = async ({ page = 1, pageSize = 12, tag, q }: PostQuery)
   return { items, total, totalPages, page, pageSize };
 };
 
-export const getAllTags = async () => {
-  const posts = await getPostList();
-  const tagSet = new Set<string>();
-  for (const p of posts) {
-    (p.tags || []).forEach((t) => tagSet.add(t));
-  }
-  return Array.from(tagSet).sort((a, b) => a.localeCompare(b));
-};
-
 export const getRelatedPosts = async (post: Post, limit = 5) => {
   const posts = await getSortedPostList();
   const tags = new Set((post.tags || []).map((t) => t.toLowerCase()));
@@ -205,18 +177,8 @@ export const getSitemapPostList = async () => {
   }));
 };
 
-export const getCategoryList = () => {
-  const cgPaths: string[] = sync(`${POSTS_PATH}/*`);
-  const cgList = cgPaths.map((p) => p.split(path.sep).slice(-1)?.[0]);
-  return cgList;
-};
-
 // post 상세 페이지 내용 조회
-export const getPostDetail = async (category: string, slug: string) => {
-  // const filePath = `${POSTS_PATH}/${category}/${slug}/content.mdx`;
-  // const detail = await parsePost(filePath);
-  // return detail;
-
+export const getPostDetail = async (slug: string) => {
   const postPaths = getPostPaths();
   const matchingPath = postPaths.find((path) => path.includes(`/${slug}/content.mdx`));
 

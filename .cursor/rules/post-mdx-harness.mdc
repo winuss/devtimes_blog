@@ -10,7 +10,7 @@ alwaysApply: false
 
 ## 경로·URL
 
-- 파일은 반드시 `src/posts/{카테고리}/{slug}/content.mdx` 형태다.
+- 파일은 반드시 `src/posts/{폴더}/.../{slug}/content.mdx` 형태다. 폴더 이름은 정리용이고 카테고리를 정하지 않는다.
 - 공개 URL은 `/{slug}` 이므로, **서로 다른 글에 같은 `{slug}` 폴더명을 쓰면 안 된다** (전역 유일).
 
 ## 프론트매터 (필수)
@@ -18,10 +18,11 @@ alwaysApply: false
 - `title`: 비어 있지 않은 문자열, 200자 이하.
 - `date`: `YYYY-MM-DD` 등 파싱 가능한 날짜.
 - `desc`: 비어 있지 않은 문자열, 500자 이하 (목록·OG용).
+- `category`: `src/config/taxonomy.json`의 카테고리 id 중 하나 (`ai` | `security` | `web` | `data` | `etc`).
 
 ## 선택
 
-- `tags`: 있으면 **문자열 배열**만.
+- `tags`: 있으면 **문자열 배열**만. `src/config/taxonomy.json`의 `tags`에 있는 것만 3개까지 쓴다.
 - `series`를 쓰면 `seriesOrder`(유한 숫자)를 같이 쓴다.
 - `draft: true`이면 검증 스크립트에서 필수 필드 검사를 건너뛴다 (미완성 초안용).
 

@@ -23,7 +23,6 @@ function parsePostLocation(mdxPath, cwd = process.cwd()) {
   return {
     mdxPath,
     relativeDir,
-    categoryPath: segments[0],
     slug: segments[segments.length - 1],
   };
 }
