@@ -1,0 +1,140 @@
+---
+title: "P-256 인증서 점검, 3월 15일 전에 해야 하는 이유"
+date: 2027-01-01
+desc: "미국 정부가 AI 발견으로 위험해진 암호 알고리즘을 공개했고 P-256과 Ed25519가 들어갔다. 브라우저는 3월 15일부터 P-256 인증기관을 막는다. 내 사이트와 SSH 키에서 무엇을 볼지 적어뒀다."
+cardSource: "CISA·NIST (2026.12.30), Chrome, Mozilla"
+cards:
+  - type: cover
+    label: "P-256 Distrust"
+    title: "3월 15일,\nP-256 인증기관이\n막힌다"
+    body: "AI가 찾아낸 암호 약점 때문에\n브라우저가 먼저 날짜를 박았다.\n**내 사이트는 괜찮은지** 보는 법"
+    chips:
+      - P-256
+      - Ed25519
+      - TLS
+      - SSH
+      - Post-Quantum
+  - label: "무슨 일이 있었나"
+    title: "위험한 알고리즘의\n**이름이 공개됐다**"
+    body: "12월 30일, 미국 5개 기관이\n서둘러 바꿔야 할 암호 네 묶음을 발표했다.\n\n이유는 양자컴퓨터가 아니라\nAI 연구소들의 **수학적 발견**이다.\n구체적인 내용은 공개하지 않았다."
+  - label: "대상 네 가지"
+    title: "가장 넓게 쓰이는 건\n**P-256**"
+    items:
+      - "DSA"
+      - "이미 쓰지 말라던 Diffie-Hellman 그룹"
+      - "페어링 기반 타원곡선 암호"
+      - "P-384·P-521이 아닌 소수체 타원곡선 (P-256, Ed25519 등)"
+  - label: "진짜 마감"
+    title: "브라우저가 막는 날"
+    stat: "3.15"
+    body: "Chrome, Edge, Firefox가\n**P-256 키를 쓰는 인증기관**을\n더 이상 신뢰하지 않는다."
+  - label: "헷갈리기 쉬운 점"
+    title: "내 키가 아니라\n**발급한 쪽의 키**"
+    body: "이번에 막히는 건 사이트 인증서가 아니라\n그 위에 있는 인증기관의 P-256 키다.\n\n사이트 인증서만 P-256이면\n3월 15일에 바로 막히지는 않는다.\n그래도 바꾸라는 권고는 나와 있다."
+  - label: "SSH 키"
+    title: "기본값이\n**Ed25519에서 바뀌었다**"
+    body: "12월 28일에 나온 OpenSSH 10.7부터\nssh-keygen 기본 키는 P-384다.\n\n기존 Ed25519 키가 막힌 건 아니다.\n**새로 만들 때**부터 바꾸면 된다."
+  - label: "지금 할 일"
+    title: "이 순서로\n**확인하면 된다**"
+    items:
+      - "인증서 체인에 P-256 인증기관이 있나?"
+      - "그 인증서가 3월 15일 이후까지 가나?"
+      - "자동 갱신 도구의 기본 키가 P-384인가?"
+      - "TLS가 X25519MLKEM768로 연결되나?"
+tags:
+  - AI
+  - Security
+  - TLS
+  - SSH
+  - Cryptography
+  - PostQuantum
+---
+
+연말에 올라온 보안 소식 중에 이건 그냥 넘기기 어려웠다. 미국 정부가 "AI 때문에 위험해진 암호 알고리즘"의 이름을 공개했는데, 그 안에 P-256과 Ed25519가 들어 있었다. 웹 인증서와 SSH 키에서 늘 보던 이름들이다.
+
+처음엔 정부 권고니까 천천히 봐도 되겠다 싶었는데, 찾아보니 브라우저 쪽에는 이미 날짜가 있었다. 2027년 3월 15일이다. 아래 내용은 2027년 1월 1일 기준이다.
+
+## 이름이 나오기까지 4주가 걸렸다
+
+시작은 12월 2일이었다. NSA를 비롯한 미국 기관들이 AI 회사들로부터 암호 체계에 영향을 주는 발견을 전달받았다면서 전환을 서두르라고 했다. 그런데 어떤 알고리즘인지는 말하지 않았다. 그래서 한 달 가까이 추측만 많았다.
+
+12월 30일 후속 성명에서 목록이 나왔다. 국가정보장실(ODNI), 국가사이버국장실(ONCD), NSA, CISA, NIST가 같이 낸 문서다. 서둘러 바꿔야 할 대상은 네 묶음이다.
+
+- DSA
+- 이미 쓰지 말라던 Diffie-Hellman 그룹 (IKE 그룹 22, 23, 24 등)
+- 페어링 기반 타원곡선 암호
+- P-384와 P-521을 제외한 소수체 타원곡선 (ECDH P-256, ECDSA P-256, Ed25519 등)
+
+앞의 세 개는 가장 취약하니 즉시 조치하라고 했고, 타원곡선은 빠르게 전환하라고 했다. 급한 순서로는 앞의 세 개가 먼저지만, 대부분의 웹 개발자에게 와닿는 건 마지막 줄이다.
+
+## 뚫렸다는 뜻은 아니다
+
+이 소식은 과장되기 딱 좋아서 선을 그어둘 필요가 있다. 성명은 무엇이 발견됐는지, 실제로 공격이 얼마나 쉬워졌는지 설명하지 않는다. 12월 2일 성명에서는 즉각적이고 광범위한 위협은 아니라고 했고, 이번에도 평가가 달라지지 않았다고 적었다.
+
+로이터 보도에 따르면 최근 연구자들이 P-256의 안전성을 깎는 방법을 잇달아 내놓긴 했지만, 실용적인 공격과는 거리가 멀다. 다만 그 속도가 빨라지고 있다는 전문가 의견이 같이 실렸다.
+
+반대 목소리도 있다. 과거 NSA가 밀었던 난수 생성기 Dual_EC_DRBG의 백도어 의혹을 들면서, RSA-4096을 쓰면 된다는 글이 Lobsters와 GeekNews에 올라왔다. 근거를 공개하지 않은 채 바꾸라고만 하니 의심이 나오는 것도 이해는 간다. 그래도 RSA 역시 NIST 일정에서 2028년 말 이후 사용 자제(deprecated) 단계로 넘어간다. 피난처라기보다는 시간을 버는 선택에 가깝다고 본다.
+
+## 정부 일정보다 브라우저가 빠르다
+
+NIST는 전환 일정을 크게 당겼다. 256비트급 타원곡선은 지금부터 deprecated이고, 2027년 12월 31일이 지나면 기존 서명 검증 같은 예외를 빼고 허용되지 않는다. RSA와 P-384 이상은 2028년 말 이후 deprecated, 2032년 말 이후에는 전반적으로 금지할 계획이다.
+
+브라우저 일정은 이보다 훨씬 가깝다. Chrome은 3월 15일부터 P-256 키를 쓰는 인증기관(CA)을 신뢰하지 않겠다고 했고, 해당하는 사이트에는 전체 화면 경고가 뜬다. Firefox도 같은 날이다. 인증서 통계 사이트 ctlogs.dev의 정리에 따르면 Edge와 Apple도 날짜를 맞췄고, 지난 11월에 새로 발급된 TLS 인증서의 27.5%가 P-256 인증기관에서 나왔다. 네 개 중 하나가 넘는다.
+
+여기서 헷갈리기 쉬운 게 하나 있다. 이번에 막히는 건 **내 사이트 인증서의 키가 아니라 그걸 발급한 인증기관의 키**다. Mozilla는 사이트 인증서(leaf)에 P-256 키가 들어 있는 경우는 이번 변경의 영향을 받지 않는다고 못 박았다. 물론 Chrome은 사이트 키도 P-256에서 옮기라고 강하게 권한다. 당장 막히는 것과 바꾸는 게 좋은 것을 구분해서 보면 된다.
+
+## 체인은 명령 한 줄로 보인다
+
+OpenSSL 3.x가 있으면 이걸로 충분하다.
+
+```bash
+openssl s_client -connect devtimes.com:443 -servername devtimes.com </dev/null 2>/dev/null \
+  | grep -E '^ *[0-9] s:|a:PKEY|group'
+```
+
+devtimes.com에 돌리면 이렇게 나온다.
+
+```text
+ 0 s:CN=devtimes.com
+   a:PKEY: EC, (prime256v1); sigalg: ecdsa-with-SHA256
+ 1 s:C=US, O=Google Trust Services, CN=WE1
+   a:PKEY: EC, (prime256v1); sigalg: ecdsa-with-SHA384
+ 2 s:C=US, O=Google Trust Services LLC, CN=GTS Root R4
+   a:PKEY: EC, (secp384r1); sigalg: sha256WithRSAEncryption
+Negotiated TLS1.3 group: X25519MLKEM768
+```
+
+0번이 사이트 인증서고 1번부터가 인증기관이다. `prime256v1`은 P-256의 다른 이름이다. 1번 `WE1`에 그게 붙어 있으니 딱 이번 대상이다. 남의 얘기가 아니었다.
+
+다행히 이 인증서는 2월 11일에 만료된다. Cloudflare가 자동으로 갱신하는 구성이라 3월 전에 새로 발급받게 되는데, 그때 1번 줄이 다른 인증기관으로 바뀌었는지만 다시 보면 된다. 유효기간이 3월 15일을 넘어가는 인증서라면 기다리지 말고 재발급을 알아보는 게 맞다.
+
+마지막 줄도 볼 만하다. `X25519MLKEM768`이면 키 교환은 이미 양자내성 하이브리드로 되고 있다는 뜻이다. 이 줄이 `X25519`로만 나온다면 서버나 CDN 설정을 확인해볼 만하다.
+
+Let's Encrypt를 쓴다면 부담이 덜하다. 공식 글에 따르면 ECDSA 루트와 중간 인증서가 전부 384비트라서 이번 차단 대상이 아니다. 대신 ACME 클라이언트의 기본 키를 P-384로, RSA라면 3072비트로 올리라고 권한다.
+
+## SSH 키는 새로 만들 때부터
+
+Ed25519가 목록에 들어간 게 개인적으로는 더 의외였다. 그동안 SSH 키를 만들 때 고민 없이 고르는 답 같은 거였으니까.
+
+OpenSSH도 움직였다. 12월 28일에 나온 10.7부터 `ssh-keygen`의 기본 키가 Ed25519에서 ECDSA P-384로 바뀌었다. 양자내성 알고리즘을 섞은 `mldsa44-ed25519` 같은 하이브리드 키도 지원하고, 서명할 때 이쪽을 먼저 고르도록 순서도 바꿨다. 다음 릴리스에서는 서버 쪽의 384비트 미만 타원곡선 키 교환을 기본으로 끄겠다는 예고도 있다.
+
+그렇다고 기존 Ed25519 키가 당장 막히는 건 아니다. 릴리스 노트에서 바뀐 건 기본값과 우선순위다. 새 키는 P-384나 하이브리드로 만들고, 기존 키는 외부에 열린 서버와 배포용 키부터 차례로 교체하는 정도면 될 것 같다. 하이브리드 키는 서버와 클라이언트 양쪽이 모두 지원해야 쓸 수 있으니, 접속할 곳이 받아주는지 먼저 확인해야 한다.
+
+## 정작 신경 쓰이는 건 그다음이다
+
+P-384로 옮기는 건 임시 조치다. NIST 일정대로라면 그것도 2028년 말 이후에는 deprecated가 된다. 결국 양자내성 쪽으로 한 번 더 옮겨야 하고, Let's Encrypt는 그 답으로 준비 중인 Merkle Tree Certificates를 2월 초에 일반 공개하는 걸 목표로 잡았다. 확정된 날짜는 아니다.
+
+그래서 이번에 알고리즘 이름을 외우는 것보다, 인증서와 키를 사람 손 없이 바꿀 수 있는 상태인지 보는 게 남는 일 같다. 자동 갱신이 되는 사이트라면 명령 한 줄로 확인이 끝난다. 어딘가에 인증서 파일을 손으로 올려둔 서버가 있다면, 3월 15일은 거기서 먼저 온다.
+
+## 참고한 글
+
+- [USG Follow-Up Joint Statement on Post Quantum Cryptography – CISA](https://www.cisa.gov/news-events/news/usg-follow-joint-statement-post-quantum-cryptography) — 대상 알고리즘 네 묶음이 나온 12월 30일 공동성명
+- [Accelerating Cryptographic Algorithm Transition Timelines – NIST](https://csrc.nist.gov/News/2026/accelerating-cryptographic-algorithm-transition) — 바뀐 전환 일정
+- [Keeping HTTPS Connections Safe in Chrome – Google](https://blog.google/security/keeping-https-connections-safe-in-chrome/) — Chrome의 3월 15일 변경
+- [Intent to Distrust P-256 CA Certificates – Mozilla](https://groups.google.com/a/mozilla.org/g/dev-security-policy/c/Hz2eddjL68c) — Firefox 일정과 사이트 인증서 예외
+- [Cryptographic Algorithm Plans and Recommendations – Let's Encrypt](https://letsencrypt.org/2026/12/03/crypto-algorithms) — 키 종류 권고와 이후 계획
+- [OpenSSH Release Notes](https://www.openssh.com/releasenotes.html) — 10.7의 기본 키 변경
+- [Browsers will stop trusting P-256 CAs on 15 March 2027 – ctlogs.dev](https://ctlogs.dev/blog/post-quantum-tls-certificates) — 브라우저별 날짜와 인증서 통계
+- [NSA identifies vulnerable cryptographic algorithms – NBC News/Reuters](https://www.nbcnews.com/politics/national-security/weeks-speculation-nsa-identifies-vulnerable-cryptographic-algorithms-rcna617096) — 연구 동향과 정부 관계자 설명
+- [NSA pushes post-quantum cryptography – The Register](https://www.theregister.com/security/2026/12/02/nsa-pushes-post-quantum-cryptography-but-quantum-computers-not-the-cause/5314095) — 12월 2일 첫 경고
+- [Sysadmins: Just use RSA-4096 and stop caring](https://just-use-rsa-4096-and-stop-caring.com/) — NSA 권고에 대한 반론
