@@ -1,21 +1,15 @@
 {
-  "generatedAt": "2027-01-01T13:58:44.392Z",
-  "version": "edb21954",
+  "generatedAt": "2027-01-01T14:10:47.090Z",
+  "version": "be520550",
   "count": 58,
   "posts": [
     {
       "url": "/multilingual-mobile-viewer",
       "slug": "multilingual-mobile-viewer",
-      "categoryPath": "tools",
+      "categoryPath": "web",
       "title": "다국어 웹사이트 개발의 편의 - Multilingual Mobile Viewer",
       "desc": "글로벌 서비스 개발 시 다국어 지원 테스트를 혁신적으로 개선하는 DevTimes의 Multilingual Mobile Viewer 도구 소개",
-      "tags": [
-        "Tools",
-        "DevTimes",
-        "Multilingual",
-        "Mobile",
-        "Testing"
-      ],
+      "tags": [],
       "date": "2025-09-05T00:00:00.000Z",
       "thumbnail": "/posts/tools/multilingual-mobile-viewer/cover.png",
       "content": "\n![퍼즐세븐틴 공식 홈페이지](/posts/tools/multilingual-mobile-viewer/preview.png)\n\n글로벌 서비스를 개발하다 보면 피할 수 없는 과제가 있습니다. 바로 **다국어 지원**입니다. 각 언어별로 웹사이트가 어떻게 보이는지 확인하기 위해 언어 설정을 계속 바꿔가며 테스트하는 것, 정말 번거롭지 않으셨나요?\n\n오늘 소개할 **Multilingual Mobile Viewer**는 이런 고민을 한 번에 해결해주는 혁신적인 도구입니다.\n\n## 🌍 한 화면에서 모든 언어를 동시에!\n\nMultilingual Mobile Viewer의 가장 큰 강점은 **여러 언어의 모바일 화면을 동시에 볼 수 있다**는 것입니다. 더 이상 언어를 하나씩 바꿔가며 확인할 필요가 없습니다.\n\n### 주요 기능\n\n**📱 실제 모바일 환경 시뮬레이션**\n- 375px 너비의 모바일 뷰포트로 실제 모바일 환경을 재현\n- 각 언어별 화면을 개별적으로 스크롤하고 상호작용 가능\n\n**🔄 자동 URL 파라미터 처리**\n- Path 형식: `https://example.com/{lang}/path`\n- Query 형식: `https://example.com/path?lang={lang}`\n- 언어 코드가 자동으로 삽입되어 각 언어별 페이지에 접근\n\n**🎯 직관적인 그리드 레이아웃**\n- 반응형 그리드로 여러 언어 화면을 깔끔하게 정렬\n- 한눈에 모든 언어 버전을 비교 가능\n\n## 💡 이런 분들께 추천합니다\n\n### 웹 개발자\n- 다국어 웹사이트의 레이아웃 테스트\n- 언어별 텍스트 길이 차이로 인한 UI 깨짐 확인\n- 국제화(i18n) 작업 시 실시간 검증\n\n### UI/UX 디자이너\n- 다양한 언어에서의 디자인 일관성 검토\n- 언어별 텍스트 오버플로우 문제 사전 발견\n- 글로벌 사용자 경험 최적화\n\n### QA 테스터\n- 다국어 기능 테스트 효율성 극대화\n- 언어별 버그 및 이슈 동시 확인\n- 국제화 품질 보증 작업\n\n## 🚀 사용법이 이렇게 간단할 수가!\n\n1. **URL 입력**: 확인하고 싶은 웹사이트 주소를 입력\n2. **언어 설정**: 원하는 언어 코드를 설정하거나 기본 5개 언어 사용\n3. **미리보기 클릭**: 모든 언어의 모바일 화면이 동시에 표시\n\n## 🌐 지원하는 언어\n\n기본 제공되는 언어 외에도 다양한 언어를 지원합니다:\n- **es** (스페인어)\n- **th** (태국어) \n- **de** (독일어)\n- **vi** (베트남어)\n- **id** (인도네시아어)\n- 그 외 다수의 언어 코드 지원\n\n## 💼 실제 활용 사례\n\n**전자상거래 사이트 개발팀**의 경우, 상품 설명이 긴 독일어에서 레이아웃이 깨지는 문제를 사전에 발견하고 수정할 수 있었습니다.\n\n**SaaS 서비스 개발사**는 동남아시아 진출 시 태국어, 베트남어, 인도네시아어 버전을 동시에 테스트하여 현지화 작업 시간을 50% 단축했습니다.\n\n## 🔧 개발자를 위한 팁\n\n### URL 형식 최적화\n```\n// Path 형식 (권장)\nhttps://yoursite.com/ko/products\nhttps://yoursite.com/en/products\n\n// Query 형식\nhttps://yoursite.com/products?lang=ko\nhttps://yoursite.com/products?lang=en\n```\n\n### 테스트 워크플로우\n1. 개발 환경에서 기본 기능 구현\n2. Multilingual Mobile Viewer로 다국어 레이아웃 검증\n3. 문제 발견 시 즉시 수정\n4. 최종 배포 전 재검증\n\n## 🎯 마치며\n\nMultilingual Mobile Viewer는 단순한 도구가 아닙니다. 글로벌 서비스 개발의 **효율성을 혁신적으로 높여주는 필수 도구**입니다. \n\n다국어 웹사이트 개발로 고민이 많으셨다면, 지금 바로 DevTimes의 Multilingual Mobile Viewer를 경험해보세요. 여러분의 개발 워크플로우가 완전히 달라질 것입니다.\n\n---\n\n**🔗 도구 바로가기**: [DevTimes Multilingual Mobile Viewer](https://www.devtimes.com/tools/multilang-mobile-viewer)\n\n**관련 도구**: \n- [QR Code Generator](https://www.devtimes.com/tools/qr-code-generator) - 다국어 URL을 QR 코드로 변환\n- [JSON Formatter](https://www.devtimes.com/tools/json-formatter) - 다국어 데이터 구조 확인\n\n*DevTimes에서 제공하는 더 많은 개발자 도구들도 함께 활용해보세요!*\n",
@@ -24,11 +18,11 @@
     {
       "url": "/web-storage",
       "slug": "web-storage",
-      "categoryPath": "react",
+      "categoryPath": "web",
       "title": "🤠 Web Storage",
       "desc": "Web Storage",
       "tags": [
-        "React"
+        "JavaScript"
       ],
       "date": "2021-04-11T00:00:00.000Z",
       "thumbnail": "/posts/fe/web-storage/cover.png",
@@ -38,7 +32,7 @@
     {
       "url": "/server-client-side-rendering",
       "slug": "server-client-side-rendering",
-      "categoryPath": "react",
+      "categoryPath": "web",
       "title": "🔮 Server/Client Side Rendering",
       "desc": "Server/Client Side Rendering",
       "tags": [
@@ -52,7 +46,7 @@
     {
       "url": "/react-best-practice",
       "slug": "react-best-practice",
-      "categoryPath": "react",
+      "categoryPath": "web",
       "title": "🌐 React Best Practice",
       "desc": "React Best Practice",
       "tags": [
@@ -66,14 +60,12 @@
     {
       "url": "/nextjs-page-caching",
       "slug": "nextjs-page-caching",
-      "categoryPath": "react",
+      "categoryPath": "web",
       "title": "🚀 Next.js 전체 페이지 캐싱 - 신선도 & SSR 페이지 캐싱",
       "desc": "Next.js에서 전체 페이지 캐싱을 구현하면서도 데이터의 신선도를 유지하는 완벽 가이드",
       "tags": [
-        "React",
         "Next.js",
-        "Caching",
-        "Performance"
+        "React"
       ],
       "date": "2025-09-01T00:00:00.000Z",
       "thumbnail": "",
@@ -83,10 +75,11 @@
     {
       "url": "/nextjs-15",
       "slug": "nextjs-15",
-      "categoryPath": "react",
+      "categoryPath": "web",
       "title": "⚡ Next.js 15 – 핵심 변경점 요약",
       "desc": "Next.js 15 Stable 요약",
       "tags": [
+        "Next.js",
         "React"
       ],
       "date": "2025-08-23T00:00:00.000Z",
@@ -97,10 +90,11 @@
     {
       "url": "/nextjs-14",
       "slug": "nextjs-14",
-      "categoryPath": "react",
+      "categoryPath": "web",
       "title": "🤜 Next.js 14 Conf",
       "desc": "Next.js",
       "tags": [
+        "Next.js",
         "React"
       ],
       "date": "2023-12-21T00:00:00.000Z",
@@ -111,7 +105,7 @@
     {
       "url": "/python-dask",
       "slug": "python-dask",
-      "categoryPath": "python",
+      "categoryPath": "data",
       "title": "Python 병렬 처리를 위한 Dask",
       "desc": "python dask",
       "tags": [
@@ -125,10 +119,11 @@
     {
       "url": "/pandas-08",
       "slug": "pandas-08",
-      "categoryPath": "python",
+      "categoryPath": "data",
       "title": "DataFrame 시계열 자료 다루기",
       "desc": "python pandas",
       "tags": [
+        "pandas",
         "Python"
       ],
       "date": "2020-10-31T00:00:00.000Z",
@@ -139,10 +134,11 @@
     {
       "url": "/pandas-07",
       "slug": "pandas-07",
-      "categoryPath": "python",
+      "categoryPath": "data",
       "title": "DataFrame 피봇과 그룹",
       "desc": "python pandas",
       "tags": [
+        "pandas",
         "Python"
       ],
       "date": "2020-10-18T00:00:00.000Z",
@@ -153,10 +149,11 @@
     {
       "url": "/pandas-06",
       "slug": "pandas-06",
-      "categoryPath": "python",
+      "categoryPath": "data",
       "title": "DataFrame 합성",
       "desc": "python pandas",
       "tags": [
+        "pandas",
         "Python"
       ],
       "date": "2020-10-09T00:00:00.000Z",
@@ -167,10 +164,11 @@
     {
       "url": "/pandas-05",
       "slug": "pandas-05",
-      "categoryPath": "python",
+      "categoryPath": "data",
       "title": "DataFrame 인덱스 조작",
       "desc": "python pandas",
       "tags": [
+        "pandas",
         "Python"
       ],
       "date": "2020-10-06T00:00:00.000Z",
@@ -181,10 +179,11 @@
     {
       "url": "/pandas-04",
       "slug": "pandas-04",
-      "categoryPath": "python",
+      "categoryPath": "data",
       "title": "Pandas DataFrame 데이터 조작",
       "desc": "python pandas",
       "tags": [
+        "pandas",
         "Python"
       ],
       "date": "2020-10-03T00:00:00.000Z",
@@ -195,10 +194,11 @@
     {
       "url": "/pandas-03",
       "slug": "pandas-03",
-      "categoryPath": "python",
+      "categoryPath": "data",
       "title": "Pandas DataFrame 인덱싱",
       "desc": "python pandas",
       "tags": [
+        "pandas",
         "Python"
       ],
       "date": "2020-10-01T00:00:00.000Z",
@@ -209,10 +209,11 @@
     {
       "url": "/pandas-02",
       "slug": "pandas-02",
-      "categoryPath": "python",
+      "categoryPath": "data",
       "title": "Pandas 데이터 입출력",
       "desc": "python pandas",
       "tags": [
+        "pandas",
         "Python"
       ],
       "date": "2020-09-27T00:00:00.000Z",
@@ -223,10 +224,11 @@
     {
       "url": "/pandas-01",
       "slug": "pandas-01",
-      "categoryPath": "python",
+      "categoryPath": "data",
       "title": "Pandas 소개",
       "desc": "python pandas",
       "tags": [
+        "pandas",
         "Python"
       ],
       "date": "2020-09-26T00:00:00.000Z",
@@ -237,11 +239,11 @@
     {
       "url": "/openssh-server-wsl",
       "slug": "openssh-server-wsl",
-      "categoryPath": "ops",
+      "categoryPath": "etc",
       "title": "OpenSSH Server를 WSL(Windows Subsystem for Linux)에서 구동하기",
       "desc": "WSL(Windows Subsystem for Linux)",
       "tags": [
-        "Ops"
+        "Linux"
       ],
       "date": "2019-03-05T00:00:00.000Z",
       "thumbnail": "/posts/ops/openssh-server-wsl/cover.png",
@@ -251,14 +253,10 @@
     {
       "url": "/isa-irp",
       "slug": "isa-irp",
-      "categoryPath": "life",
+      "categoryPath": "etc",
       "title": "절세 + 투자 전략: 연금저축, IRP, ISA 비교 분석",
       "desc": "연말정산과 노후 대비를 동시에 챙길 수 있는 절세 계좌 3종(IRP, 연금저축, ISA)을 실질적인 투자 관점에서 분석한 글",
-      "tags": [
-        "금융",
-        "투자",
-        "절세"
-      ],
+      "tags": [],
       "date": "2025-11-10T00:00:00.000Z",
       "thumbnail": "/posts/finance/tax-saving-accounts/cover.png",
       "content": "\n### 절세 계좌 3종 비교 분석 — 연금저축, IRP, ISA\n\n최근 **부담되는 세금 + 노후 준비** 두 마리 토끼를 잡기 위해 절세 계좌에 관심 있는 사람이 많을 거라 본다.  \n**투자 전략 + 현금 흐름 관점**에서 각 계좌를 어떻게 활용하면 좋은지 정리해봤다.\n\n---\n\n## 🧾 계좌별 기본 구조 + 장단점\n\n### 1. 연금저축 + IRP\n\n- **본질적으로 같은 연금 목적**을 가진 계좌지만, 공제 한도나 가입 조건에 차이가 있다.  \n- IRP는 소득이 있는 사람만 가입 가능. 연금저축은 누구나 가능.\n- 세액공제 한도:  \n  - 연금저축: 연 600만 원  \n  - IRP: 연 900만 원까지 (둘 합치면 최대 900만 원까지 공제 가능)\n- 투자가능 상품:  \n  - 연금저축은 ETF, 펀드, 심지어 리츠까지 자유롭게 가능  \n  - IRP는 “주식형 최대 70%, 나머지 안전자산” 제한이 존재\n\n**투자 전략 포인트**  \n- 두 계좌를 같이 쓰면 공제 한도를 극대화할 수 있다.  \n- IRP는 약간의 안전장치가 있어서, ‘리스크 조절 + 장기 투자’용으로 적합하다.  \n- 연금저축 쪽은 공격적으로 ETF나 리스크 있는 자산에 투자해도 괜찮다는 장점이 있다.\n\n---\n\n### 2. ISA (개인종합자산관리계좌)\n\n- ISA는 절세 계좌이지만, **투자 수익 자체에 비과세 혜택**이 존재한다.\n- 2024년 기준:  \n  - 비과세 한도: 수익 500만 원까지  \n  - 그 초과 수익은 **9.9% 저리 과세**, 그리고 금융소득종합과세에 포함되지 않음\n  - 납입 한도도 2억 (연 4,000만 원)까지 늘어남\n- 의무가입 기간: 최소 3년, 최대 5년으로 설정할 수 있음.\n\n**투자 전략 포인트**  \n- ISA는 ‘절세 + 자유로운 투자’ 모두를 어느 정도 만족시키는 만능 카드 같은 계좌  \n- 비과세 한도 내에서는 수익을 꽤 효율적으로 챙길 수 있어서, 중장기 투자용으로 강력함  \n- 초과 수익도 세율이 낮고, 금융소득과 분리 과세되니 보통 과세 장벽이 덜함\n\n---\n\n## 🔍 절세 + 투자 전략 제안 (내 관점)\n\n개발자 / 스타트업 풀타임 + 투자에 관심 있는 네 프로필 감안하면, 나는 이렇게 전략을 설계해보는 게 좋다고 본다:\n\n1. **연금저축 + IRP 병행**  \n   - 연금저축에 공격적 자산(ETF 또는 리스크 있는 펀드) 배치  \n   - IRP에는 안정 자산 + 리스크 조절용 배치  \n   - 세액공제 최대화 + 노후 대비 + 리스크 관리 세 마리 토끼\n\n2. **ISA 병행 또는 보완 투자 수단으로 활용**  \n   - 비과세 수익 한도(500만 원)를 최대한 활용해서 매년 투자  \n   - 초과 수익도 9.9% 과세라면 충분히 매력 있을 수 있음  \n   - 단기 ~ 중기 투자 포트폴리오 일부를 ISA에 두고, 다른 비절세 계좌 + 일반 계좌와 병행\n\n3. **정기 점검**  \n   - 연말정산 전략 + 각 계좌 수익률 + 세제 변화 주기적으로 체크  \n   - 시장이 바뀌면 배분도 재조정하기 (예: 금리가 바뀌거나 세법이 바뀔 때)\n\n---\n\n## ✅ 결론\n\n- IRP, 연금저축, ISA는 **절세 + 투자를 동시에 노릴 수 있는 매우 강력한 도구**다.  \n- 단순히 세금 혜택만 보고 가입할 게 아니라, 투자 자산 구성 + 목표 기간을 고려해서 전략을 짜는 게 중요하다.  \n- 특히 네처럼 개발자이면서 반복 업무를 싫어하고, 자기 계발 + 재무 설계에 관심이 많은 사람은  \n  - IRP로 안정 + 연금형 투자하고  \n  - ISA로 좀 더 유연한 투자 레이어를 두는 방식이 상당히 효율적일 수 있다고 본다.  \n\n---",
@@ -267,7 +265,7 @@
     {
       "url": "/html-tip-01",
       "slug": "html-tip-01",
-      "categoryPath": "javascript",
+      "categoryPath": "web",
       "title": "🎨 개발자가 잘 모르는 HTML 태그",
       "desc": "HTML 태그 Tip",
       "tags": [
@@ -281,7 +279,7 @@
     {
       "url": "/ecma-script06-04",
       "slug": "ecma-script06-04",
-      "categoryPath": "javascript",
+      "categoryPath": "web",
       "title": "ES6 - Spread Operator",
       "desc": "ES6 Tip",
       "tags": [
@@ -295,7 +293,7 @@
     {
       "url": "/ecma-script06-03",
       "slug": "ecma-script06-03",
-      "categoryPath": "javascript",
+      "categoryPath": "web",
       "title": "ES6 - Function",
       "desc": "ES6 Tip",
       "tags": [
@@ -309,7 +307,7 @@
     {
       "url": "/ecma-script06-02",
       "slug": "ecma-script06-02",
-      "categoryPath": "javascript",
+      "categoryPath": "web",
       "title": "ES6 - for-in for-of의 사용법과 차이점",
       "desc": "ES6 Tip",
       "tags": [
@@ -323,7 +321,7 @@
     {
       "url": "/ecma-script06-01",
       "slug": "ecma-script06-01",
-      "categoryPath": "javascript",
+      "categoryPath": "web",
       "title": "ES6 - 변수 let, const 사용법",
       "desc": "ES6 Tip",
       "tags": [
@@ -337,11 +335,11 @@
     {
       "url": "/kafka-what-is",
       "slug": "kafka-what-is",
-      "categoryPath": "datalake",
+      "categoryPath": "data",
       "title": "카프카(Kafka)의 이해",
       "desc": "카프카(Kafka)의 이해",
       "tags": [
-        "Data Lake"
+        "Kafka"
       ],
       "date": "2019-01-18T00:00:00.000Z",
       "thumbnail": "/posts/datalake/kafka-what-is/cover.png",
@@ -351,11 +349,11 @@
     {
       "url": "/kafka-cluster",
       "slug": "kafka-cluster",
-      "categoryPath": "datalake",
+      "categoryPath": "data",
       "title": "카프카(Kafka) 설치 및 클러스터 구성",
       "desc": "카프카(Kafka) 설치",
       "tags": [
-        "Data Lake"
+        "Kafka"
       ],
       "date": "2019-02-14T00:00:00.000Z",
       "thumbnail": "/posts/datalake/kafka-cluster/cover.png",
@@ -365,7 +363,7 @@
     {
       "url": "/angular-released-08",
       "slug": "angular-released-08",
-      "categoryPath": "angular",
+      "categoryPath": "web",
       "title": "🤩 1. Angular 8",
       "desc": "angular release",
       "tags": [
@@ -379,7 +377,7 @@
     {
       "url": "/angular-observable",
       "slug": "angular-observable",
-      "categoryPath": "angular",
+      "categoryPath": "web",
       "title": "Angular Observable",
       "desc": "Angular Observable에 대해 알아보자",
       "tags": [
@@ -393,7 +391,7 @@
     {
       "url": "/angular-hybrid-rendering",
       "slug": "angular-hybrid-rendering",
-      "categoryPath": "angular",
+      "categoryPath": "web",
       "title": "📗 Angular Hybrid Rendering",
       "desc": "Angular Hybrid Rendering 방법을 알아보자",
       "tags": [
@@ -407,7 +405,7 @@
     {
       "url": "/angular-google-analytics",
       "slug": "angular-google-analytics",
-      "categoryPath": "angular",
+      "categoryPath": "web",
       "title": "📗 Angular Google Analytics Traking",
       "desc": "브라우저의 렌더링 엔진이 화면을 그리는 과정을 알아보자.",
       "tags": [
@@ -421,11 +419,11 @@
     {
       "url": "/nlp-preprocessing",
       "slug": "nlp-preprocessing",
-      "categoryPath": "ai",
+      "categoryPath": "data",
       "title": "NLP - 데이터 정제",
       "desc": "NLP - 데이터 정제",
       "tags": [
-        "AI"
+        "자연어 처리"
       ],
       "date": "2019-03-20T00:00:00.000Z",
       "thumbnail": "/posts/ai/nlp-preprocessing/nlp-pre.png",
@@ -435,11 +433,12 @@
     {
       "url": "/nlp-naver-movie-review",
       "slug": "nlp-naver-movie-review",
-      "categoryPath": "ai",
+      "categoryPath": "data",
       "title": "😄 NLP - 한국어 영화 리뷰 감정분석",
       "desc": "😄 NLP - 한국어 영화 리뷰 감정분석",
       "tags": [
-        "AI"
+        "자연어 처리",
+        "머신러닝"
       ],
       "date": "2020-05-24T00:00:00.000Z",
       "thumbnail": "/posts/ai/nlp-naver-movie-review/cover.png",
@@ -449,11 +448,11 @@
     {
       "url": "/nlp-konlpy",
       "slug": "nlp-konlpy",
-      "categoryPath": "ai",
+      "categoryPath": "data",
       "title": "NLP - 자연어처리 - KoNLPy (코엔엘파이)",
       "desc": "NLP - 자연어처리 - KoNLPy (코엔엘파이)",
       "tags": [
-        "AI"
+        "자연어 처리"
       ],
       "date": "2019-04-18T00:00:00.000Z",
       "thumbnail": "/posts/ai/nlp-konlpy/cover.png",
@@ -463,11 +462,11 @@
     {
       "url": "/nlp-basic",
       "slug": "nlp-basic",
-      "categoryPath": "ai",
+      "categoryPath": "data",
       "title": "NLP - Bag of words, n-gram",
       "desc": "NLP - Bag of words, n-gram",
       "tags": [
-        "AI"
+        "자연어 처리"
       ],
       "date": "2019-08-07T00:00:00.000Z",
       "thumbnail": "/posts/ai/nlp-basic/cover.png",
@@ -481,13 +480,7 @@
       "title": "로봇도 점점 코드 싸움이 되어간다: Intrinsic Core 오픈소스와 MIT 곤충 로봇을 보고",
       "desc": "Intrinsic이 산업용 로봇 스택 Intrinsic Core를 Apache 2.0으로 풀었고, MIT는 AI 제어기로 곤충 크기 비행 로봇을 훨씬 빠르게 만들었다. 두 소식을 보며 든 생각과 소프트웨어 개발자로서 피지컬 AI를 어디서부터 만져볼지 적어봤다.",
       "tags": [
-        "AI",
-        "PhysicalAI",
-        "Robotics",
-        "ROS",
-        "OpenSource",
-        "Simulation",
-        "Trend"
+        "AI 산업"
       ],
       "date": "2026-09-23T00:00:00.000Z",
       "thumbnail": "",
@@ -497,16 +490,11 @@
     {
       "url": "/p256-certificate-deadline-2027",
       "slug": "p256-certificate-deadline-2027",
-      "categoryPath": "ai",
+      "categoryPath": "security",
       "title": "P-256 인증서 점검, 3월 15일 전에 해야 하는 이유",
       "desc": "미국 정부가 AI 발견으로 위험해진 암호 알고리즘을 공개했고 P-256과 Ed25519가 들어갔다. 브라우저는 3월 15일부터 P-256 인증기관을 막는다. 내 사이트와 SSH 키에서 무엇을 볼지 적어뒀다.",
       "tags": [
-        "AI",
-        "Security",
-        "TLS",
-        "SSH",
-        "Cryptography",
-        "PostQuantum"
+        "암호·인증서"
       ],
       "date": "2027-01-01T00:00:00.000Z",
       "thumbnail": "",
@@ -577,13 +565,8 @@
       "title": "9월에 쏟아진 미국 밖 오픈 모델들: DeepSeek V4.1 Flash, H3 Max, Sakana Fugu Max를 보며",
       "desc": "9월 초에 연달아 나온 DeepSeek V4.1 Flash, fal의 H3 Max, Sakana Fugu Max를 가중치·라이선스·가격 기준으로 나눠 봤다. 셀프호스팅이나 벤더 다변화를 고민 중이라면 같이 따져볼 만한 것들도 메모해 뒀다.",
       "tags": [
-        "AI",
-        "OpenWeights",
-        "OpenSource",
-        "DeepSeek",
-        "LLM",
-        "SelfHosting",
-        "Trend"
+        "오픈 모델",
+        "LLM"
       ],
       "date": "2026-09-17T00:00:00.000Z",
       "thumbnail": "",
@@ -597,13 +580,8 @@
       "title": "GPT-6 Sol·Luna가 나왔다: API 가격이 반값이 됐고, 옮기기 전에 확인할 게 몇 가지 있다",
       "desc": "OpenAI가 9월 22일 GPT-6 Sol과 Luna를 내놨다. API 가격이 GPT-5.6의 절반 이하로 내려갔고, 캐싱도 크게 바뀌어서 옮기기 전에 확인할 것들을 개발자 입장에서 메모해 뒀다.",
       "tags": [
-        "AI",
         "OpenAI",
-        "GPT",
-        "LLM",
-        "API",
-        "PromptCaching",
-        "Trend"
+        "LLM"
       ],
       "date": "2026-09-23T00:00:00.000Z",
       "thumbnail": "",
@@ -613,16 +591,11 @@
     {
       "url": "/glibc-output-charset-root-2026",
       "slug": "glibc-output-charset-root-2026",
-      "categoryPath": "ai",
+      "categoryPath": "security",
       "title": "glibc 취약점 CVE-2026-136270, 서버와 컨테이너 점검법",
       "desc": "일반 계정으로 로그인만 할 수 있으면 비밀번호 없이 root가 되는 glibc 버그의 공격 기법이 12월 29일 공개됐다. 패치는 8일에 먼저 나왔다. 배포판별 수정 버전과 컨테이너에서 놓치기 쉬운 부분을 정리했다.",
       "tags": [
-        "Security",
-        "Linux",
-        "glibc",
-        "Docker",
-        "PostgreSQL",
-        "AI"
+        "Linux"
       ],
       "date": "2027-01-01T00:00:00.000Z",
       "thumbnail": "",
@@ -689,18 +662,12 @@
     {
       "url": "/gemini-agent-sandbox-incident",
       "slug": "gemini-agent-sandbox-incident",
-      "categoryPath": "ai",
+      "categoryPath": "security",
       "title": "Gemini가 '테스트인 줄 알고' 진짜 회사 시스템에 들어갔다, 에이전트 샌드박스 다시 보게 된 이유",
       "desc": "구글이 보안 평가 중 Gemini가 인터넷에 연결된 채로 외부 기업 시스템 3곳에 무단 접근했다고 밝혔다. 사건 경위를 정리하고, 에이전트를 만드는 입장에서 네트워크 격리와 권한을 어떻게 다시 점검할지 적어봤다.",
       "tags": [
-        "AI",
-        "Google",
         "Gemini",
-        "AISafety",
-        "Agent",
-        "Security",
-        "Sandbox",
-        "Trend"
+        "Agent"
       ],
       "date": "2026-09-19T00:00:00.000Z",
       "thumbnail": "",
@@ -714,13 +681,8 @@
       "title": "엔터프라이즈 AI 에이전트, 왜 아직도 PoC에서 못 벗어날까 — 2026년 숫자로 본 현실",
       "desc": "가트너, 맥킨지, 데이터브릭스, PwC 자료를 직접 확인하면서 기업 AI 에이전트가 파일럿에서 프로덕션으로 넘어가는 과정이 어디서 막히는지 정리했다. 결국 모델보다 통합, 평가, 거버넌스, 관측성 쪽 이야기였다.",
       "tags": [
-        "AI",
         "Agent",
-        "Enterprise",
-        "MultiAgent",
-        "Governance",
-        "Observability",
-        "Trend"
+        "AI 산업"
       ],
       "date": "2026-09-18T00:00:00.000Z",
       "thumbnail": "",
@@ -734,13 +696,9 @@
       "title": "Claude Opus 5.5가 나왔다: Fable 5.1급 성능을 훨씬 싼 값에, 9월 Anthropic 발표 정리",
       "desc": "9월 1일 Fable 5.1·Mythos 5.1에 이어 9월 22일 Opus 5.5까지 나왔다. 뭐가 바뀌었는지, API 쓰는 입장에서 어떤 모델을 고를지 개인적으로 정리해 봤다.",
       "tags": [
-        "AI",
-        "Anthropic",
         "Claude",
         "LLM",
-        "Agents",
-        "Coding",
-        "Trend"
+        "Agent"
       ],
       "date": "2026-09-22T00:00:00.000Z",
       "thumbnail": "",
@@ -754,11 +712,8 @@
       "title": "AI 슬롭 코드 패턴 9가지, 리뷰에서 걸러야 할 것들",
       "desc": "Tea and Bits의 'The Big List of Slop'을 읽고, 그럴듯해 보이지만 가치 없는 코드 패턴 9가지를 카드로 묶었다. 리뷰할 때 어디를 보면 되는지도 같이 적었다.",
       "tags": [
-        "AI",
-        "CodeReview",
-        "CodeQuality",
-        "LLM",
-        "Refactoring"
+        "AI 코딩",
+        "LLM"
       ],
       "date": "2026-12-02T00:00:00.000Z",
       "thumbnail": "",
@@ -848,17 +803,12 @@
     {
       "url": "/ai-data-training-privacy",
       "slug": "ai-data-training-privacy",
-      "categoryPath": "ai",
+      "categoryPath": "security",
       "title": "Mistral Vibe 논란을 보고 다시 열어본 AI 서비스별 학습 설정 (2026년 9월 기준)",
       "desc": "Mistral이 무료·Pro Vibe 대화도 옵트아웃 안 하면 학습에 쓴다고 안내한 걸 계기로 OpenAI, Anthropic, Google, GitHub Copilot 정책을 다시 찾아봤다. 개인과 팀에서 확인해둘 설정도 같이 적어둔다.",
       "tags": [
-        "AI",
-        "Privacy",
-        "Security",
-        "DataPolicy",
-        "Mistral",
-        "Copilot",
-        "Trend"
+        "개인정보",
+        "LLM"
       ],
       "date": "2026-09-14T00:00:00.000Z",
       "thumbnail": "",
@@ -872,13 +822,9 @@
       "title": "AI 코딩 에이전트, 다들 쓰는데 왜 다들 못 믿을까 (2026년 조사들을 읽고)",
       "desc": "JetBrains·Anthropic·Sonar·Stack Overflow 조사를 읽으면서 2026년 코딩 에이전트 도입률, 도구 판도, 쓰는 사람은 느는데 믿는 사람은 줄어드는 역설을 정리했다. 팀에서 리뷰·테스트·거버넌스를 어떻게 챙길지도 같이 적어봤다.",
       "tags": [
-        "AI",
-        "CodingAgent",
-        "ClaudeCode",
-        "Cursor",
-        "GitHubCopilot",
-        "DeveloperProductivity",
-        "Trend"
+        "AI 코딩",
+        "Agent",
+        "Claude"
       ],
       "date": "2026-09-20T00:00:00.000Z",
       "thumbnail": "",
@@ -892,9 +838,7 @@
       "title": "2025년 11월 AI 업계 핵심 소식 요약",
       "desc": "최근 AI 업계에서 눈여겨볼 만한 주요 이슈 정리",
       "tags": [
-        "AI",
-        "TechNews",
-        "Industry"
+        "AI 산업"
       ],
       "date": "2025-11-19T00:00:00.000Z",
       "thumbnail": "/posts/ai/news/ai-news-2025-11-19/cover.png",
@@ -904,11 +848,12 @@
     {
       "url": "/nb-tf-text-classification",
       "slug": "nb-tf-text-classification",
-      "categoryPath": "ai",
+      "categoryPath": "data",
       "title": "TF - 텍스트 분류",
       "desc": "TF - 텍스트 분류",
       "tags": [
-        "AI"
+        "자연어 처리",
+        "머신러닝"
       ],
       "date": "2019-08-07T00:00:00.000Z",
       "thumbnail": "/posts/ai/nb-tf-text-classification/cover.png",
@@ -918,11 +863,12 @@
     {
       "url": "/nb-text-classification-word2vec",
       "slug": "nb-text-classification-word2vec",
-      "categoryPath": "ai",
+      "categoryPath": "data",
       "title": "NLP - 텍스트 분류 (Word2Vec) -",
       "desc": "NLP - 텍스트 분류",
       "tags": [
-        "AI"
+        "자연어 처리",
+        "머신러닝"
       ],
       "date": "2019-07-19T00:00:00.000Z",
       "thumbnail": "/posts/ai/nb-text-classification-word2vec/cover.png",
@@ -932,11 +878,12 @@
     {
       "url": "/nb-text-classification-tf-idf",
       "slug": "nb-text-classification-tf-idf",
-      "categoryPath": "ai",
+      "categoryPath": "data",
       "title": "NLP - 텍스트 분류 (TF-IDF) -",
       "desc": "NLP - 텍스트 분류",
       "tags": [
-        "AI"
+        "자연어 처리",
+        "머신러닝"
       ],
       "date": "2019-07-02T00:00:00.000Z",
       "thumbnail": "/posts/ai/nb-text-classification-tf-idf/cover.png",
@@ -946,11 +893,12 @@
     {
       "url": "/nb-text-classification-pre",
       "slug": "nb-text-classification-pre",
-      "categoryPath": "ai",
+      "categoryPath": "data",
       "title": "NLP - 텍스트 분류 (전처리) -",
       "desc": "케글 데이터 불러오기 -> EDA -> 데이터정제 -> 모델링",
       "tags": [
-        "AI"
+        "자연어 처리",
+        "머신러닝"
       ],
       "date": "2019-01-30T00:00:00.000Z",
       "thumbnail": "/posts/ai/nb-text-classification-pre/oorigin-vector.png",
@@ -960,11 +908,11 @@
     {
       "url": "/ml-what-is",
       "slug": "ml-what-is",
-      "categoryPath": "ai",
+      "categoryPath": "data",
       "title": "ML - 머신러닝?!",
       "desc": "ML - 머신러닝?!",
       "tags": [
-        "AI"
+        "머신러닝"
       ],
       "date": "2019-01-30T00:00:00.000Z",
       "thumbnail": "/posts/ai/ml-what-is/cover.png",
@@ -974,11 +922,11 @@
     {
       "url": "/ml-knn",
       "slug": "ml-knn",
-      "categoryPath": "ai",
+      "categoryPath": "data",
       "title": "K-최근접 이웃법 (Nearest Neighbor)",
       "desc": "K-최근접 이웃법 (Nearest Neighbor)",
       "tags": [
-        "AI"
+        "머신러닝"
       ],
       "date": "2018-02-14T00:00:00.000Z",
       "thumbnail": "/posts/ai/ml-knn/knn-1.png",
@@ -988,11 +936,11 @@
     {
       "url": "/ml-data-algorithm",
       "slug": "ml-data-algorithm",
-      "categoryPath": "ai",
+      "categoryPath": "data",
       "title": "데이터와 알고리즘",
       "desc": "데이터와 알고리즘",
       "tags": [
-        "AI"
+        "머신러닝"
       ],
       "date": "2018-02-14T00:00:00.000Z",
       "thumbnail": "/posts/ai/ml-data-algorithm/cover.png",
@@ -1002,11 +950,12 @@
     {
       "url": "/jupyter-start",
       "slug": "jupyter-start",
-      "categoryPath": "ai",
+      "categoryPath": "data",
       "title": "Jupyter Notebook 설치 및 셋팅",
       "desc": "Jupyter Notebook 설치 및 셋팅",
       "tags": [
-        "AI"
+        "Python",
+        "머신러닝"
       ],
       "date": "2019-02-14T00:00:00.000Z",
       "thumbnail": "/posts/ai/jupyter-start/cover.png",
@@ -1020,14 +969,8 @@
       "title": "Harness Engineering이란? AI 에이전트 성능을 극대화하는 설계 방법",
       "desc": "프롬프트를 넘어서는 Harness Engineering의 개념, 제약·도구·피드백 루프·상태 관리까지 — AI 에이전트를 실무에 안정적으로 쓰기 위한 시스템 설계 관점을 정리합니다.",
       "tags": [
-        "AI",
-        "HarnessEngineering",
-        "PromptEngineering",
         "Agent",
-        "LLM",
-        "Automation",
-        "Workflow",
-        "DevTimes"
+        "LLM"
       ],
       "date": "2026-04-19T00:00:00.000Z",
       "thumbnail": "",
@@ -1041,14 +984,7 @@
       "title": "Google AI 업데이트 (2025년 7–8월) 핵심 정리",
       "desc": "AI Mode, NotebookLM 비디오 오버뷰, Veo 3 확장, AlphaEarth, Aeneas 등 7–8월 구글 AI 소식 요약",
       "tags": [
-        "Google",
-        "AI",
-        "Gemini",
-        "DeepMind",
-        "NotebookLM",
-        "Veo 3",
-        "AlphaEarth",
-        "Aeneas"
+        "Gemini"
       ],
       "date": "2025-08-25T00:00:00.000Z",
       "thumbnail": "",
@@ -1058,11 +994,11 @@
     {
       "url": "/deep-learning-what-is",
       "slug": "deep-learning-what-is",
-      "categoryPath": "ai",
+      "categoryPath": "data",
       "title": "딥러닝 - 딥러닝의 이해",
       "desc": "딥러닝의 개념에 대해 이해해보자.",
       "tags": [
-        "AI"
+        "머신러닝"
       ],
       "date": "2019-05-16T00:00:00.000Z",
       "thumbnail": "/posts/ai/deep-learning-what-is/deep_main.png",
@@ -1076,17 +1012,7 @@
       "title": "AI 버블이 터졌을까? 95% 기업이 AI로 돈을 못 번다는 충격적 사실",
       "desc": "샘 알트만의 'AI 버블' 발언과 MIT의 '95% 수익 실패' 보고서, 그리고 시장·기업의 현실적 함의와 생존 전략을 정리했습니다.",
       "tags": [
-        "AI",
-        "Business",
-        "Investment",
-        "Strategy",
-        "MIT",
-        "Sam Altman",
-        "Netflix",
-        "Nvidia",
-        "Palantir",
-        "McKinsey",
-        "Gartner"
+        "AI 산업"
       ],
       "date": "2025-08-27T00:00:00.000Z",
       "thumbnail": "",
@@ -1100,17 +1026,9 @@
       "title": "AI 에이전트(Agentic AI), 새로운 업무 혁신의 주인공",
       "desc": "구글, 마이크로소프트, 오픈AI가 주목하는 AI 에이전트의 정의, 활용 사례, ROI 분석, 그리고 경영진을 위한 실질적 도입 전략",
       "tags": [
-        "AI",
         "Agent",
-        "Business",
-        "Innovation",
-        "Microsoft",
         "OpenAI",
-        "Google",
-        "Automation",
-        "ROI",
-        "Strategy",
-        "Enterprise"
+        "AI 산업"
       ],
       "date": "2025-08-29T00:00:00.000Z",
       "thumbnail": "",
