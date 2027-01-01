@@ -33,7 +33,7 @@ const CardSlide = ({ card, index, total, source }: Props) => {
   return (
     <div className='card-slide relative aspect-[4/5] w-full overflow-hidden rounded-[inherit] bg-[#121211] dark:ring-1 dark:ring-inset dark:ring-white/10 text-[#f2f1ea] [container-type:inline-size]'>
       <div className='flex h-full flex-col px-[8cqw] pb-[7cqw] pt-[8cqw]'>
-        <div className='flex items-center justify-between font-mono text-[max(8.5px,2.4cqw)] text-[#8f8f88]'>
+        <div className='flex items-center justify-between font-mono text-[max(7.5px,2.4cqw)] text-[#8f8f88]'>
           <span>{'// devtimes'}</span>
           <span className='tabular-nums'>
             {pad(index + 1)} / {pad(total)}
@@ -43,11 +43,11 @@ const CardSlide = ({ card, index, total, source }: Props) => {
         <div className={isCover ? 'mt-[6cqw]' : 'mt-[9cqw]'}>
           {card.label ? (
             isCover ? (
-              <span className='inline-block rounded-[0.8cqw] bg-[#c8f53c] px-[1.8cqw] py-[0.8cqw] font-mono text-[max(9px,2.6cqw)] font-bold uppercase leading-none text-[#121211]'>
+              <span className='inline-block rounded-[0.8cqw] bg-[#c8f53c] px-[1.8cqw] py-[0.8cqw] font-mono text-[max(7.5px,2.6cqw)] font-bold uppercase leading-none text-[#121211]'>
                 {card.label}
               </span>
             ) : (
-              <span className='font-mono text-[max(9px,2.6cqw)] font-semibold text-[#c8f53c]'>
+              <span className='font-mono text-[max(7.5px,2.6cqw)] font-semibold text-[#c8f53c]'>
                 {card.label}
               </span>
             )
@@ -76,8 +76,8 @@ const CardSlide = ({ card, index, total, source }: Props) => {
           <p
             className={
               isCover
-                ? 'mt-[4.5cqw] whitespace-pre-line break-keep text-[max(10px,3.4cqw)] font-medium leading-[1.55] text-[#f2f1ea]/85'
-                : 'mt-[5cqw] whitespace-pre-line break-keep text-[max(9.5px,3.5cqw)] leading-[1.65] text-[#f2f1ea]/80'
+                ? 'mt-[4.5cqw] whitespace-pre-line break-keep text-[max(8.5px,3.4cqw)] font-medium leading-[1.55] text-[#f2f1ea]/85'
+                : 'mt-[5cqw] whitespace-pre-line break-keep text-[max(8px,3.5cqw)] leading-[1.65] text-[#f2f1ea]/80'
             }
           >
             {renderInline(card.body)}
@@ -108,7 +108,7 @@ const CardSlide = ({ card, index, total, source }: Props) => {
           </ul>
         ) : null}
 
-        <div className='mt-auto flex items-end justify-between gap-[3cqw] pt-[4cqw] text-[max(8.5px,2.4cqw)] text-[#8f8f88]'>
+        <div className='mt-auto flex items-end justify-between gap-[3cqw] pt-[4cqw] text-[max(7.5px,2.4cqw)] text-[#8f8f88]'>
           <span className='min-w-0 truncate'>
             {isCover && source ? `출처: ${source}` : 'blog.devtimes.com'}
           </span>

@@ -104,7 +104,7 @@ const CardDeck = ({ cards, source, variant = 'full', href, className }: Props) =
         aria-label={`카드뉴스 ${total}장`}
         className={cn(
           'flex snap-x snap-mandatory overflow-x-auto overscroll-x-contain outline-none [scrollbar-width:none] focus-visible:ring-2 focus-visible:ring-ring [&::-webkit-scrollbar]:hidden',
-          isFeed ? 'gap-2 rounded-l-[14px]' : 'gap-3 rounded-[20px]',
+          isFeed ? 'gap-2 rounded-l-[12px]' : 'gap-3 rounded-[20px]',
         )}
       >
         {cards.map((card, i) => {
@@ -116,7 +116,7 @@ const CardDeck = ({ cards, source, variant = 'full', href, className }: Props) =
               aria-label={`${i + 1} / ${total}`}
               className={cn(
                 'shrink-0 snap-start overflow-hidden',
-                isFeed ? 'w-[60%] rounded-[14px] sm:w-[32%]' : 'w-[88%] rounded-[20px] sm:w-[56%]',
+                isFeed ? 'w-[52%] rounded-[12px] sm:w-[27%]' : 'w-[88%] rounded-[20px] sm:w-[56%]',
               )}
             >
               {href ? (
