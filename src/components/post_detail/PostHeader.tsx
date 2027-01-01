@@ -23,7 +23,7 @@ export const PostHeader = ({ post }: Props) => {
           alt=''
           width={40}
           height={40}
-          className='size-10 shrink-0 rounded-full border border-border/70 object-cover'
+          className='size-10 shrink-0 rounded-full object-cover dark:ring-1 dark:ring-white/15'
         />
         <div className='min-w-0 text-sm leading-5'>
           <Link href='/' className='font-semibold text-foreground hover:underline'>
@@ -48,7 +48,7 @@ export const PostHeader = ({ post }: Props) => {
         </div>
       </div>
 
-      <h1 className='mt-6 text-balance break-keep text-[28px] font-bold leading-[1.25] tracking-[-0.025em] text-foreground sm:text-[36px]'>
+      <h1 className='mt-6 text-balance break-keep text-[1.9rem] font-bold leading-[1.25] tracking-[-0.035em] text-foreground sm:text-[2.5rem]'>
         {post.title}
       </h1>
       {post.desc ? (

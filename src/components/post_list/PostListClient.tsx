@@ -2,7 +2,8 @@
 
 import { Fragment, ReactNode, useEffect, useMemo, useState } from 'react';
 import dayjs from 'dayjs';
-import { usePathname, useRouter, useSearchParams } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
+import CategoryTabs from './CategoryTabs';
 import FeedItem, { FeedPost } from './FeedItem';
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
@@ -10,6 +11,7 @@ import { SearchX, X } from 'lucide-react';
 
 import { CATEGORY_DISPLAY_NAMES } from '@/config/const';
 import { PostCardSlide } from '@/config/types';
+import { useHydratedSearchParams } from '@/hook/useHydratedSearchParams';
 
 const AdInList = dynamic(() => import('@/components/ads/AdInList'), { ssr: false });
 import PostCardSkeleton from './PostCardSkeleton';
@@ -32,10 +34,15 @@ type SearchIndexPost = {
 
 const PAGE_SIZE = 12;
 
-export default function PostListClient({ tagFilter }: { tagFilter?: ReactNode }) {
+interface Props {
+  categoryTabs: { dir: string; label: string }[];
+  tagFilter?: ReactNode;
+}
+
+export default function PostListClient({ categoryTabs, tagFilter }: Props) {
   const router = useRouter();
   const pathname = usePathname();
-  const searchParams = useSearchParams();
+  const { searchParams, hydrated } = useHydratedSearchParams();
   const q = searchParams.get('q') || '';
   const tag = searchParams.get('tag') || '';
   const category = searchParams.get('category') || '';
@@ -155,37 +162,11 @@ export default function PostListClient({ tagFilter }: { tagFilter?: ReactNode })
     return text.replace(pattern, '');
   };
 
-  // 카테고리 탭: 글이 많은 순. 선택한 탭은 Threads 프로필 탭처럼 아래 굵은 선으로 표시한다
-  const categoryTabs = useMemo(() => {
-    const counts = new Map<string, number>();
-    allPosts.forEach((p) => counts.set(p.categoryPath, (counts.get(p.categoryPath) || 0) + 1));
-    return Array.from(counts.entries()).sort((a, b) => b[1] - a[1]).map(([dir]) => dir);
-  }, [allPosts]);
-
   const tabs = (
-    <div className='mt-7 flex items-end gap-4 border-b border-border/70'>
-      <nav aria-label='카테고리' className='-mb-px flex min-w-0 flex-1 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden'>
-        {[{ dir: '', label: '전체' }, ...categoryTabs.map((dir) => ({ dir, label: getCategoryPublicName(dir) }))].map(
-          ({ dir, label }) => {
-            const active = category === dir;
-            return (
-              <Link
-                key={dir || 'all'}
-                href={dir ? `/?category=${encodeURIComponent(dir)}` : '/'}
-                aria-current={active ? 'page' : undefined}
-                className={
-                  active
-                    ? 'shrink-0 border-b-2 border-foreground px-3 pb-3 pt-1 text-[15px] font-semibold text-foreground first:pl-0'
-                    : 'shrink-0 border-b-2 border-transparent px-3 pb-3 pt-1 text-[15px] text-muted-foreground transition-colors first:pl-0 hover:text-foreground'
-                }
-              >
-                {label}
-              </Link>
-            );
-          },
-        )}
-      </nav>
-      {tagFilter ? <div className='shrink-0 pb-2'>{tagFilter}</div> : null}
+    <div className='mt-9 flex items-center justify-between gap-2'>
+      {/* key: 첫 로딩에서 '전체'에서 미끄러져 오지 않고 바로 제자리에 나오게 한다 */}
+      <CategoryTabs key={hydrated ? 'ready' : 'static'} tabs={categoryTabs} current={category} />
+      {tagFilter}
     </div>
   );
 
@@ -193,8 +174,10 @@ export default function PostListClient({ tagFilter }: { tagFilter?: ReactNode })
     return (
       <section aria-busy='true'>
         {tabs}
-        <div className='my-4 h-5 w-24 animate-pulse rounded-md bg-muted' />
-        <ul className='list-none divide-y divide-border/70'>
+        <div className='flex min-h-12 items-center py-3'>
+          <div className='h-4 w-16 animate-pulse rounded-md bg-tile' />
+        </div>
+        <ul className='list-none space-y-3'>
           {Array.from({ length: 6 }).map((_, idx) => (
             <li key={idx} className='min-w-0'>
               <PostCardSkeleton />
@@ -205,7 +188,7 @@ export default function PostListClient({ tagFilter }: { tagFilter?: ReactNode })
     );
   if (error)
     return (
-      <div className='mt-7 border-y border-border/70 px-2 py-12 text-center text-sm text-muted-foreground'>
+      <div className='mt-7 rounded-[22px] bg-tile px-6 py-12 text-center text-sm text-muted-foreground'>
         글 목록을 불러오지 못했습니다. 새로고침해 주세요.
         <span className='mt-1 block text-xs opacity-70'>{error}</span>
       </div>
@@ -224,11 +207,11 @@ export default function PostListClient({ tagFilter }: { tagFilter?: ReactNode })
             key={f.key}
             type='button'
             onClick={() => removeParam(f.key)}
-            className='inline-flex items-center gap-1 rounded-full border border-border/80 bg-background py-0.5 pl-2.5 pr-1.5 text-xs font-medium text-foreground transition hover:border-foreground/30'
+            className='inline-flex items-center gap-1 rounded-full bg-tile py-1 pl-3 pr-2 text-xs font-semibold text-foreground transition-colors hover:bg-foreground hover:text-background'
             aria-label={`${f.label} 필터 해제`}
           >
             {f.label}
-            <X className='size-3.5 text-muted-foreground' aria-hidden />
+            <X className='size-3.5 opacity-60' aria-hidden />
           </button>
         ))}
         {activeFilters.length > 1 ? (
@@ -239,7 +222,7 @@ export default function PostListClient({ tagFilter }: { tagFilter?: ReactNode })
       </div>
 
       {total === 0 ? (
-        <div className='flex flex-col items-center gap-2 border-t border-border/70 px-6 py-16 text-center'>
+        <div className='flex flex-col items-center gap-2 rounded-[22px] bg-tile px-6 py-16 text-center'>
           <SearchX className='size-7 text-muted-foreground/70' aria-hidden />
           <p className='mt-1 text-base font-medium text-foreground'>조건에 맞는 글이 없습니다</p>
           <p className='text-sm text-muted-foreground'>다른 검색어나 태그로 찾아보세요.</p>
@@ -252,7 +235,7 @@ export default function PostListClient({ tagFilter }: { tagFilter?: ReactNode })
         </div>
       ) : null}
 
-      <ul className='list-none divide-y divide-border/70 border-t border-border/70'>
+      <ul className='list-none space-y-3'>
         {items.map((p, idx) => {
           const baseForExcerpt = stripLeadingTitle(p.searchText || '', p.title || '');
           const feedPost: FeedPost = {

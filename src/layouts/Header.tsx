@@ -1,99 +1,96 @@
 'use client';
 
-import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
-import logo from '@/app/icon.png';
+import Logo from '@/components/common/Logo';
 import ScrollProgressBar from '@/components/common/ScrollProgressBar';
-import { Button } from '@/components/ui/button';
+import { mainSite, mainSiteNav } from '@/config/const';
 import { useSpyElem } from '@/hook/useSpy';
 import { HeaderSearch } from '@/layouts/HeaderSearch';
 import { cn } from '@/lib/utils';
-import { Github, User } from 'lucide-react';
+import { User } from 'lucide-react';
 
-const mainHome = {
-  name: 'DevTimes',
-  href: 'https://devtimes.com',
-};
+const focusRing = 'outline-none focus-visible:ring-2 focus-visible:ring-ring';
 
-// 블로그 내부 메뉴
-const navList = [{ name: 'About', href: '/about', icon: User }];
-
+/** devtimes.com 헤더와 같은 모양. 가운데 메뉴로 본 사이트와 블로그를 오간다. */
 export const Header = () => {
   const pathname = usePathname();
   const isMainList = pathname === '/';
+  const isAbout = pathname.startsWith('/about');
   const { ref, marginTop } = useSpyElem(65);
 
-  const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
+  const item = 'inline-flex h-8 items-center rounded-full px-4 text-[14px] font-semibold';
 
   return (
-    <nav
+    <header
       style={{ marginTop: isMainList ? marginTop : 0 }}
       ref={ref}
-      className={cn(
-        'z-40 flex w-full flex-col items-center justify-center border-b border-border/70 print:hidden',
-        'bg-background/85 backdrop-blur-md supports-[backdrop-filter]:bg-background/75',
-        'fixed'
-      )}
+      className='fixed z-40 w-full bg-background/85 backdrop-blur-md print:hidden'
     >
-      <div className='flex h-16 w-full max-w-[1200px] items-center justify-between gap-3 px-4 sm:px-6'>
-        {/* Brand: 로고는 메인 사이트, 'blog'는 블로그 첫 화면 */}
+      <div className='mx-auto flex h-16 max-w-[1200px] items-center justify-between gap-3 px-4 sm:px-5 md:grid md:grid-cols-[1fr_auto_1fr] lg:px-8'>
         <div className='flex items-center gap-2.5'>
-          <Link
-            href={mainHome.href}
-            target='_blank'
-            rel='noopener noreferrer'
-            className='group inline-flex items-center gap-2 rounded-md outline-none focus-visible:ring-2 focus-visible:ring-ring'
+          <a
+            href={mainSite}
+            className={cn('group inline-flex items-center gap-2.5 rounded-md', focusRing)}
           >
-            <Image
-              src={logo}
-              alt=''
-              aria-hidden
-              className='h-6 w-6 shrink-0 transition-opacity duration-200 group-hover:opacity-70 dark:invert'
-            />
-            <span className='text-lg font-bold tracking-tight'>{mainHome.name}</span>
-          </Link>
-          <span aria-hidden className='h-4 w-px rotate-12 bg-foreground/25' />
+            <Logo className='size-6 transition-opacity duration-200 group-hover:opacity-75' />
+            <span className='text-[17px] font-bold tracking-[-0.03em]'>DevTimes</span>
+          </a>
+          {/* 가운데 메뉴가 없는 좁은 화면에서 블로그 첫 화면으로 가는 링크 */}
+          <span aria-hidden className='h-4 w-px rotate-12 bg-foreground/25 md:hidden' />
           <Link
             href='/'
-            className='rounded-md text-lg font-medium tracking-tight text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring'
+            className={cn(
+              'rounded-md text-[17px] font-medium tracking-[-0.03em] text-muted-foreground transition-colors hover:text-foreground md:hidden',
+              focusRing
+            )}
           >
-            blog
+            Blog
           </Link>
         </div>
 
-        <div className='flex items-center gap-1'>
-          {navList.map(({ name, href, icon: Icon }) => (
-            <Link
-              key={name}
+        <nav aria-label='주 메뉴' className='hidden items-center rounded-full bg-tile p-1 md:flex'>
+          {mainSiteNav.map(({ name, href }) => (
+            <a
+              key={href}
               href={href}
               className={cn(
-                'flex items-center gap-2 rounded-full px-3 py-2 text-sm transition-colors hover:bg-muted',
-                isActive(href)
-                  ? 'font-medium text-foreground'
-                  : 'text-muted-foreground hover:text-foreground'
+                item,
+                focusRing,
+                'text-muted-foreground transition-colors duration-200 hover:text-foreground'
               )}
             >
-              <Icon className='size-4' />
-              <span className='hidden sm:inline'>{name}</span>
-            </Link>
+              {name}
+            </a>
           ))}
-          <span className='mx-2 hidden h-4 w-px bg-border sm:block' aria-hidden />
+          <Link
+            href='/'
+            aria-current={isMainList ? 'page' : undefined}
+            className={cn(item, focusRing, 'bg-piece text-foreground shadow-piece')}
+          >
+            Blog
+          </Link>
+        </nav>
+
+        <div className='flex items-center gap-2 md:justify-self-end'>
+          <Link
+            href='/about'
+            aria-label='About'
+            aria-current={isAbout ? 'page' : undefined}
+            className={cn(
+              'flex size-10 items-center justify-center rounded-full bg-tile text-[14px] font-semibold transition-colors duration-200 md:w-auto md:bg-transparent md:px-3',
+              isAbout ? 'text-foreground' : 'text-muted-foreground hover:text-foreground',
+              focusRing
+            )}
+          >
+            <User className='size-4 md:hidden' aria-hidden />
+            <span className='hidden md:inline'>About</span>
+          </Link>
           <HeaderSearch />
-          <Button asChild variant='ghost' size='icon'>
-            <Link
-              href='https://github.com/winuss'
-              target='_blank'
-              rel='noopener noreferrer'
-              aria-label='GitHub'
-            >
-              <Github className='size-[1.2rem]' />
-            </Link>
-          </Button>
         </div>
       </div>
       <ScrollProgressBar />
-    </nav>
+    </header>
   );
 };

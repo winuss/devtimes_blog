@@ -44,7 +44,7 @@ export const Callout = (props: CalloutProps) => {
   const boxClassName = metaObj.boxClass;
 
   return (
-    <div className={cn('my-6 flex items-center gap-3 rounded-md px-5 py-4', boxClassName)}>
+    <div className={cn('my-6 flex items-center gap-3 rounded-[18px] px-5 py-4', boxClassName)}>
       {type !== 'normal' && (
         <div>
           <Icon />

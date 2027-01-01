@@ -128,10 +128,10 @@ const PostDetail = async ({ params }: Props) => {
         />
         <PostHeader post={post} />
         {post.cards?.length ? (
-          <CardDeck cards={post.cards} source={post.cardSource} className='mt-8 max-w-[34rem] lg:max-w-[38rem]' />
+          <CardDeck cards={post.cards} source={post.cardSource} className='mt-8' />
         ) : null}
         <TocTop toc={toc} />
-        <article className='relative pt-2'>
+        <article className='relative pt-8'>
           <TocSidebar toc={toc} />
           <PostBody post={post} />
         </article>

@@ -13,6 +13,10 @@
     @apply bg-background text-foreground antialiased;
     font-family: 'Pretendard', ui-sans-serif, system-ui, sans-serif;
     text-rendering: optimizeLegibility;
+    letter-spacing: -0.005em;
+    /* 어절 단위로만 줄바꿈 */
+    word-break: keep-all;
+    overflow-wrap: break-word;
   }
 
   /* 카드뉴스의 라임을 사이트 전체에서는 '신호'로만 쓴다: 선택 영역, 링크 밑줄, 진행 막대, 현재 목차 */
@@ -23,85 +27,79 @@
 }
 
 :root {
-  --white: hsl(210 40% 98%);
-  --black: #121212;
+  /* devtimes.com과 같은 팔레트. 투명도(/85 등)를 쓸 수 있게 hsl 값만 둔다 */
+  --background: 90 8.3% 95.3%; /* #F3F4F2 종이 */
+  --foreground: 216 10.2% 9.6%; /* #16181B 잉크 */
+  --tile: 80 6.4% 90.8%; /* #E8E9E6 카드와 알약 버튼 */
+  --piece: 0 0% 100%; /* 타일 위에 올리는 흰 조각 */
+  --piece-shadow: 0 0 0 1px rgba(22, 24, 27, 0.06), 0 2px 6px rgba(22, 24, 27, 0.1);
 
-  --background: white;
-  --foreground: var(--black);
-
-  --secondary: hsl(210 40% 96.1%);
-  --secondary-foreground: hsl(222.2 47.4% 11.2%);
+  --secondary: var(--tile);
+  --secondary-foreground: var(--foreground);
 
   --informative: #e0f2fe;
-  --informative-foreground: var(--black);
+  --informative-foreground: #16181b;
 
   --warning: #fef3c7;
-  --warning-foreground: var(--black);
+  --warning-foreground: #16181b;
 
   --destructive: #fecdd3;
-  --destructive-foreground: var(--black);
+  --destructive-foreground: #16181b;
 
   --card: 0 0% 100%;
-  --card-foreground: 222.2 84% 4.9%;
+  --card-foreground: var(--foreground);
 
   --popover: 0 0% 100%;
-  --popover-foreground: 222.2 84% 4.9%;
+  --popover-foreground: var(--foreground);
 
-  --primary: 222.2 47.4% 11.2%;
-  --primary-foreground: 210 40% 98%;
+  --primary: var(--foreground);
+  --primary-foreground: 0 0% 100%;
 
-  --muted: 210 40% 96.1%;
-  --muted-foreground: 215.4 16.3% 46.9%;
+  --muted: 80 7.7% 92.4%;
+  --muted-foreground: 215 6.1% 38.8%; /* #5D6269 */
 
-  --accent: 210 40% 96.1%;
-  --accent-foreground: 222.2 47.4% 11.2%;
+  --accent: var(--muted);
+  --accent-foreground: var(--foreground);
 
-  --border: 214.3 31.8% 91.4%;
-  --input: 214.3 31.8% 91.4%;
-  --ring: 222.2 84% 4.9%;
+  --border: 90 6.9% 88.6%; /* #E2E4E0 */
+  --input: 90 5.3% 85.1%;
+  --ring: 229 69.4% 50%; /* #2747D8 */
 
-  --radius: 0.5rem;
+  --radius: 0.75rem;
 
   /* 라임 신호색. 밝은 배경에선 글자색으로 쓰지 않고 밑줄·막대에만 쓴다 */
   --signal: #c8f53c;
-  /* 흰 배경에서 글자로 쓸 때의 라임 계열 (대비 4.5:1 이상) */
+  --signal-rgb: 200 245 60;
+  /* 밝은 배경에서 글자로 쓸 때의 라임 계열 (대비 4.5:1 이상) */
   --signal-ink: #4a6400;
 }
 
 .dark {
-  --background: var(--black);
-  --foreground: var(--white);
-
-  --secondary: hsl(217.2 32.6% 17.5%);
-  --secondary-foreground: var(--white);
+  --background: 220 7.3% 8%;
+  --foreground: 90 7.7% 94.9%;
+  --tile: 216 7.7% 12.7%;
+  --piece: 213 8% 22.2%;
+  --piece-shadow: 0 0 0 1px rgba(255, 255, 255, 0.06);
 
   --informative: #075985;
-  --informative-foreground: var(--white);
+  --informative-foreground: #f2f3f1;
 
-  --warning: #ca8a04;
-  --warning-foreground: var(--white);
+  --warning: #854d0e;
+  --warning-foreground: #f2f3f1;
 
   --destructive: #7f1d1d;
-  --destructive-foreground: var(--white);
+  --destructive-foreground: #f2f3f1;
 
-  --card: 222.2 84% 4.9%;
-  --card-foreground: 210 40% 98%;
+  --card: 216 8.5% 11.6%;
+  --popover: 216 8.5% 11.6%;
+  --primary-foreground: 220 7.3% 8%;
 
-  --popover: 222.2 84% 4.9%;
-  --popover-foreground: 210 40% 98%;
+  --muted: 214 8% 17.1%;
+  --muted-foreground: 213 6.4% 66.1%;
 
-  --primary: 210 40% 98%;
-  --primary-foreground: 222.2 47.4% 11.2%;
-
-  --muted: 217.2 32.6% 17.5%;
-  --muted-foreground: 215 20.2% 65.1%;
-
-  --accent: 217.2 32.6% 17.5%;
-  --accent-foreground: 210 40% 98%;
-
-  --border: 217.2 32.6% 17.5%;
-  --input: 217.2 32.6% 17.5%;
-  --ring: 212.7 26.8% 83.9%;
+  --border: 217 8.3% 18.8%;
+  --input: 217 8.3% 24%;
+  --ring: 229 90% 72%;
 
   --signal-ink: #c8f53c;
 }

@@ -28,19 +28,19 @@ const FloatingButton = () => {
           aria-expanded={visible}
           className={cn('absolute bottom-0 right-0 z-10 transition')}
         >
-          <Bolt size={22} />
+          <Bolt size={20} />
         </Button>
         <CopyLinkButton
-          size={22}
+          size={20}
           className={cn('absolute bottom-0 right-0 transition', visible && '-translate-y-12')}
         />
         <ScrollToComment
-          size={22}
+          size={20}
           className={cn('absolute bottom-0 right-0 transition', visible && '-translate-y-24')}
         />
         <ScrollTop
           className={cn('absolute bottom-0 right-0 transition', visible && '-translate-y-36')}
-          size={22}
+          size={20}
         />
       </div>
     </div>

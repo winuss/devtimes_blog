@@ -21,15 +21,17 @@ const config = {
         border: 'hsl(var(--border))',
         input: 'hsl(var(--input))',
         ring: 'hsl(var(--ring))',
-        background: 'var(--background)',
-        foreground: 'var(--foreground)',
+        background: 'hsl(var(--background))',
+        foreground: 'hsl(var(--foreground))',
+        tile: 'hsl(var(--tile))',
+        piece: 'hsl(var(--piece))',
         primary: {
           DEFAULT: 'hsl(var(--primary))',
           foreground: 'hsl(var(--primary-foreground))',
         },
         secondary: {
-          DEFAULT: 'var(--secondary)',
-          foreground: 'var(--secondary-foreground)',
+          DEFAULT: 'hsl(var(--secondary))',
+          foreground: 'hsl(var(--secondary-foreground))',
         },
         destructive: {
           DEFAULT: 'var(--destructive)',
@@ -56,7 +58,7 @@ const config = {
           foreground: 'hsl(var(--popover-foreground))',
         },
         signal: {
-          DEFAULT: 'var(--signal)',
+          DEFAULT: 'rgb(var(--signal-rgb) / <alpha-value>)',
           ink: 'var(--signal-ink)',
         },
         card: {
@@ -113,11 +115,11 @@ const config = {
               position: 'relative',
               bottom: 1,
               margin: '0 3px',
-              color: '#eb5757',
-              backgroundColor: 'rgba(135,131,120,0.15)',
+              color: 'inherit',
+              backgroundColor: 'hsl(var(--foreground) / 0.08)',
               fontFamily:
                 '"SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace',
-              borderRadius: 3,
+              borderRadius: 6,
               padding: '0.2em 0.4em',
               overflowWrap: 'break-word',
             },
@@ -155,13 +157,14 @@ const config = {
               paddingLeft: 0,
               color: 'var(--shiki-light)',
               backgroundColor: 'var(--shiki-light-bg)',
-              border: '1px solid #e5e7eb',
+              borderRadius: '16px',
+              border: '1px solid hsl(var(--border))',
             },
 
             '.dark pre': {
               backgroundColor: 'var(--shiki-dark-bg)',
               color: 'var(--shiki-dark)',
-              border: '1px solid #374151',
+              border: '1px solid hsl(var(--border))',
             },
 
             'pre > code > span': {
@@ -195,6 +198,9 @@ const config = {
             },
           },
         },
+      },
+      boxShadow: {
+        piece: 'var(--piece-shadow)',
       },
       borderRadius: {
         lg: 'var(--radius)',

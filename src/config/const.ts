@@ -1,7 +1,15 @@
 export const baseDomain = 'https://blog.devtimes.com';
 
-export const blogName = 'DEVTIMES 개발 블로그';
+export const blogName = 'DevTimes 개발 블로그';
 export const blogDesc = '개발 지식과 경험을 공유합니다.';
+
+// 본 사이트. 헤더와 푸터 메뉴를 함께 쓴다
+export const mainSite = 'https://devtimes.com/ko';
+export const mainSiteNav = [
+  { name: '앱', href: `${mainSite}/apps` },
+  { name: '도구', href: `${mainSite}/tools` },
+  { name: '뉴스', href: `${mainSite}/news` },
+];
 
 export const blogThumbnailURL = `${baseDomain}/blog_thumbnail.png`;
 

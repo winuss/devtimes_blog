@@ -24,6 +24,7 @@ interface Props {
 /**
  * 4:5 비율의 카드 한 장. 글자 크기를 카드 너비(cqw) 기준으로 잡아서
  * 피드의 작은 카드와 상세 페이지의 큰 카드가 같은 이미지처럼 보이게 한다.
+ * 280px보다 좁으면 자리가 모자라므로 칩은 숨긴다.
  */
 const CardSlide = ({ card, index, total, source }: Props) => {
   const isCover = card.type === 'cover';
@@ -75,8 +76,8 @@ const CardSlide = ({ card, index, total, source }: Props) => {
           <p
             className={
               isCover
-                ? 'mt-[4.5cqw] whitespace-pre-line break-keep text-[3.4cqw] font-medium leading-[1.55] text-[#f2f1ea]/85'
-                : 'mt-[5cqw] whitespace-pre-line break-keep text-[3.5cqw] leading-[1.65] text-[#f2f1ea]/80'
+                ? 'mt-[4.5cqw] whitespace-pre-line break-keep text-[max(10px,3.4cqw)] font-medium leading-[1.55] text-[#f2f1ea]/85'
+                : 'mt-[5cqw] whitespace-pre-line break-keep text-[max(9.5px,3.5cqw)] leading-[1.65] text-[#f2f1ea]/80'
             }
           >
             {renderInline(card.body)}
@@ -95,7 +96,7 @@ const CardSlide = ({ card, index, total, source }: Props) => {
         ) : null}
 
         {card.chips?.length ? (
-          <ul className='mt-[5.5cqw] flex flex-wrap gap-[1.2cqw]'>
+          <ul className='mt-[5.5cqw] flex flex-wrap gap-[1.2cqw] [@container_(max-width:280px)]:hidden'>
             {card.chips.map((chip) => (
               <li
                 key={chip}

@@ -1,8 +1,9 @@
 'use client';
 
-import { useSearchParams, useRouter } from 'next/navigation';
+import { useRouter } from 'next/navigation';
 import { useMemo, useState, useRef, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
+import { useHydratedSearchParams } from '@/hook/useHydratedSearchParams';
 import { ChevronDown, Hash } from 'lucide-react';
 
 interface Props {
@@ -11,7 +12,7 @@ interface Props {
 }
 
 const TagFilterClient = ({ tags }: Props) => {
-  const searchParams = useSearchParams();
+  const { searchParams } = useHydratedSearchParams();
   const router = useRouter();
   const currentTag = searchParams.get('tag') || undefined;
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
@@ -63,7 +64,7 @@ const TagFilterClient = ({ tags }: Props) => {
             variant='outline'
             size='sm'
             onClick={() => setIsDropdownOpen(!isDropdownOpen)}
-            className='h-8 rounded-full border-border/80 px-3 text-[13px] font-medium shadow-none'
+            className='h-10 px-4 text-[13.5px] font-semibold'
             aria-expanded={isDropdownOpen}
             aria-haspopup='listbox'
           >
@@ -73,7 +74,7 @@ const TagFilterClient = ({ tags }: Props) => {
           </Button>
 
           {isDropdownOpen && (
-            <div className='absolute right-0 top-full z-50 mt-2 w-[min(100vw-2rem,20rem)] rounded-xl border border-border bg-popover text-popover-foreground shadow-lg ring-1 ring-black/5 dark:ring-white/10'>
+            <div className='absolute right-0 top-full z-50 mt-2 w-[min(100vw-2rem,20rem)] rounded-[20px] border border-border bg-popover text-popover-foreground shadow-lg ring-1 ring-black/5 dark:ring-white/10'>
               <div className='border-b border-border/60 p-3'>
                 <input
                   type='text'

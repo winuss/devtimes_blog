@@ -38,12 +38,12 @@ export const PostBody = async ({ post }: Props) => {
         components={MdxComponents}
       />
       {post.tags?.length ? (
-        <ul className='not-prose mt-12 flex flex-wrap gap-x-3 gap-y-1.5 text-[15px]'>
+        <ul className='not-prose mt-12 flex flex-wrap gap-2 text-[13px] font-semibold'>
           {post.tags.map((t) => (
             <li key={t}>
               <Link
                 href={`/?tag=${encodeURIComponent(t)}`}
-                className='text-muted-foreground transition-colors hover:text-foreground'
+                className='inline-flex h-8 items-center rounded-full bg-tile px-3.5 text-foreground transition-colors hover:bg-foreground hover:text-background'
               >
                 #{t}
               </Link>
@@ -54,12 +54,12 @@ export const PostBody = async ({ post }: Props) => {
       {series.prev || series.next ? (
         <nav
           aria-label={`${post.series} 시리즈`}
-          className='not-prose mt-10 grid grid-cols-1 border-y border-border/70 sm:grid-cols-2 sm:divide-x sm:divide-border/70'
+          className='not-prose mt-10 grid grid-cols-1 gap-3 sm:grid-cols-2'
         >
           {series.prev ? (
-            <Link href={series.prev.url} className='group block py-4 sm:pr-5'>
+            <Link href={series.prev.url} className='group block rounded-[20px] bg-tile p-5'>
               <span className='text-[13px] text-muted-foreground'>이전 글</span>
-              <span className='mt-1 line-clamp-2 block text-[15px] font-medium leading-snug text-foreground group-hover:underline'>
+              <span className='mt-1 line-clamp-2 block text-[15px] font-semibold leading-snug text-foreground group-hover:underline'>
                 {series.prev.title}
               </span>
             </Link>
@@ -69,10 +69,10 @@ export const PostBody = async ({ post }: Props) => {
           {series.next ? (
             <Link
               href={series.next.url}
-              className='group block border-t border-border/70 py-4 sm:border-t-0 sm:pl-5 sm:text-right'
+              className='group block rounded-[20px] bg-tile p-5 sm:text-right'
             >
               <span className='text-[13px] text-muted-foreground'>다음 글</span>
-              <span className='mt-1 line-clamp-2 block text-[15px] font-medium leading-snug text-foreground group-hover:underline'>
+              <span className='mt-1 line-clamp-2 block text-[15px] font-semibold leading-snug text-foreground group-hover:underline'>
                 {series.next.title}
               </span>
             </Link>
@@ -81,12 +81,12 @@ export const PostBody = async ({ post }: Props) => {
       ) : null}
       {related.length ? (
         <section className='not-prose mt-14'>
-          <h2 className='text-[15px] font-semibold text-foreground'>같은 태그의 글</h2>
-          <ul className='mt-3 divide-y divide-border/70 border-y border-border/70'>
+          <h2 className='text-[20px] font-bold tracking-[-0.03em] text-foreground'>같은 태그의 글</h2>
+          <ul className='mt-4 divide-y divide-foreground/10 rounded-[22px] bg-tile px-5'>
             {related.map((p) => (
               <li key={p.url}>
-                <Link href={p.url} className='group flex items-baseline justify-between gap-4 py-3.5'>
-                  <span className='line-clamp-2 text-[15px] leading-snug text-foreground group-hover:underline'>
+                <Link href={p.url} className='group flex items-baseline justify-between gap-4 py-4'>
+                  <span className='line-clamp-2 text-[15px] font-medium leading-snug text-foreground group-hover:underline'>
                     {p.title}
                   </span>
                   <time className='shrink-0 text-[13px] tabular-nums text-muted-foreground'>

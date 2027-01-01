@@ -22,12 +22,12 @@ export default function Pagination({ currentPage, totalPages }: Props) {
 
   return (
     <nav
-      className='mt-2 flex items-center justify-between gap-3 border-t border-border/70 pt-6'
+      className='mt-8 flex items-center justify-center gap-4'
       aria-label='페이지 탐색'
     >
       <button
         type='button'
-        className='rounded-full border border-border px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-muted disabled:pointer-events-none disabled:opacity-40'
+        className='rounded-full bg-tile px-5 py-2.5 text-[14px] font-semibold text-foreground transition-colors hover:bg-foreground hover:text-background disabled:pointer-events-none disabled:opacity-40'
         disabled={currentPage <= 1}
         onClick={() => go(currentPage - 1)}
       >
@@ -38,7 +38,7 @@ export default function Pagination({ currentPage, totalPages }: Props) {
       </span>
       <button
         type='button'
-        className='rounded-full border border-border px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-muted disabled:pointer-events-none disabled:opacity-40'
+        className='rounded-full bg-tile px-5 py-2.5 text-[14px] font-semibold text-foreground transition-colors hover:bg-foreground hover:text-background disabled:pointer-events-none disabled:opacity-40'
         disabled={currentPage >= totalPages}
         onClick={() => go(currentPage + 1)}
       >

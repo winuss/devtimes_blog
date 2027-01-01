@@ -119,7 +119,7 @@ const Highlight = ({ text, terms }: { text: string; terms: string[] }) => {
         i % 2 === 1 ? (
           <mark
             key={i}
-            className='rounded-sm bg-yellow-200/70 px-0.5 text-inherit dark:bg-yellow-500/30'
+            className='rounded-sm bg-signal/60 px-0.5 text-inherit dark:bg-signal/25'
           >
             {part}
           </mark>
@@ -289,15 +289,16 @@ export const HeaderSearch = () => {
           type='button'
           aria-label='검색'
           className={cn(
-            'inline-flex items-center gap-2 rounded-md text-sm text-muted-foreground transition-colors hover:bg-muted hover:text-foreground',
-            'size-9 justify-center md:h-9 md:w-52 md:justify-start md:border md:border-border md:bg-muted/40 md:px-3'
+            'group flex size-10 items-center justify-center gap-2 rounded-full bg-tile text-[14px] font-semibold text-foreground outline-none transition-transform duration-200 focus-visible:ring-2 focus-visible:ring-ring active:scale-95',
+            'md:w-auto md:justify-start md:p-1 md:pr-3'
           )}
         >
-          <Search className='size-4 shrink-0' />
-          <span className='hidden flex-1 text-left md:inline'>검색</span>
-          <span className='hidden items-center gap-0.5 md:flex'>
-            <Kbd>{isMac ? '⌘' : 'Ctrl'}</Kbd>
-            <Kbd>K</Kbd>
+          <span className='flex items-center justify-center rounded-full transition-colors duration-200 md:size-8 md:bg-piece md:shadow-piece md:group-hover:bg-foreground md:group-hover:text-background'>
+            <Search className='size-4' aria-hidden />
+          </span>
+          <span className='hidden md:inline'>검색</span>
+          <span className='hidden text-[12px] font-medium text-muted-foreground lg:inline'>
+            {isMac ? '⌘K' : 'Ctrl K'}
           </span>
         </button>
       </DialogPrimitive.Trigger>
@@ -311,9 +312,9 @@ export const HeaderSearch = () => {
             (e.currentTarget as HTMLElement).querySelector('input')?.focus();
           }}
           className={cn(
-            'fixed z-50 flex flex-col overflow-hidden bg-background shadow-2xl',
+            'fixed z-50 flex flex-col overflow-hidden bg-popover shadow-2xl',
             'inset-0 sm:inset-x-0 sm:bottom-auto sm:top-[12vh] sm:mx-auto sm:w-[calc(100%-2rem)] sm:max-w-xl',
-            'sm:max-h-[72vh] sm:rounded-2xl sm:border sm:border-border',
+            'sm:max-h-[72vh] sm:rounded-[22px] sm:border sm:border-border',
             // 위에서 아래로 슬라이드
             'ease-out data-[state=closed]:duration-200 data-[state=open]:duration-300 data-[state=open]:animate-in data-[state=closed]:animate-out',
             'data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0',
@@ -416,9 +417,9 @@ export const HeaderSearch = () => {
                           key={tag}
                           type='button'
                           onClick={() => go(`/?${new URLSearchParams({ tag })}`)}
-                          className='hover:border-foreground/30 inline-flex items-center gap-0.5 rounded-full border border-border px-2.5 py-1 text-xs text-foreground transition-colors hover:bg-muted'
+                          className='inline-flex items-center gap-0.5 rounded-full bg-tile px-2.5 py-1 text-xs text-foreground transition-colors hover:bg-foreground hover:text-background'
                         >
-                          <Hash className='size-3 text-muted-foreground' aria-hidden />
+                          <Hash className='size-3 opacity-60' aria-hidden />
                           {tag}
                         </button>
                       ))}

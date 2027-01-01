@@ -51,7 +51,7 @@ const Row = ({ label, children, className }: { label: string; children: React.Re
 );
 
 const Chip = ({ children }: { children: React.ReactNode }) => (
-  <li className='rounded-full border border-border/80 px-3 py-1 text-[13px] text-foreground/85'>{children}</li>
+  <li className='rounded-full bg-tile px-3 py-1.5 text-[13px] font-medium text-foreground/85'>{children}</li>
 );
 
 export default async function AboutPage() {
@@ -62,10 +62,10 @@ export default async function AboutPage() {
       {/* 목록 첫 화면의 프로필과 같은 모양 */}
       <header className='flex items-start justify-between gap-6 pb-8'>
         <div className='min-w-0'>
-          <h1 className='text-[28px] font-bold leading-tight tracking-tight text-foreground sm:text-[32px]'>
+          <h1 className='text-[1.9rem] font-bold leading-[1.22] tracking-[-0.04em] text-foreground sm:text-[2.75rem]'>
             {RESUME_DATA.name}
           </h1>
-          <p className='mt-0.5 text-[15px] text-muted-foreground'>{RESUME_DATA.about}</p>
+          <p className='mt-2 text-[15px] text-muted-foreground sm:text-[16px]'>{RESUME_DATA.about}</p>
           <p className='mt-4 text-[15px] text-foreground/85'>
             <a
               className='inline-flex items-center gap-x-1.5 hover:underline'
@@ -110,7 +110,7 @@ export default async function AboutPage() {
             )}
           </div>
         </div>
-        <Avatar className='size-16 shrink-0 border border-border/70 sm:size-[84px]'>
+        <Avatar className='size-16 shrink-0 dark:ring-1 dark:ring-white/15 sm:size-[96px]'>
           <AvatarImage alt={RESUME_DATA.name} src={RESUME_DATA.avatarUrl} />
           <AvatarFallback>{RESUME_DATA.initials}</AvatarFallback>
         </Avatar>
